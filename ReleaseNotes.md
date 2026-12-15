@@ -1,3 +1,12 @@
+## Changes in version o.6.15 (Tagged v0.6.15)
+- Updated to datamodel-codegen 0.111.0, Pydantic <3.0.0, jsonscheam < 5.0.0
+- Minimum Python version 3.12
+- PlateWell.name renamed to wellName to avoid clash with LogisticSample.name
+- Tightened constraints on mutually exclusive Dataset.soureceId and .derivedFromId
+- Fixed bugs in handling of messages in Pydantic
+- Improved code generation options and removed some ad-hoc postprocessing
+- Refactored ShipmentMessage for clarity, bug fixing, and ease of extension
+
 ## Changes in version 0.6.14 (Tagged 0.6.14)
 - Renamed 'OSC' to 'Rotation' in CollectionSweep
 - Renamed 'overlap' to 'offset' in CollectionSweep

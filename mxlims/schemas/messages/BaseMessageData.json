@@ -6,8 +6,8 @@
     "type": "object",
     "properties": {
         "version": {
-            "const": "0.6.14",
-            "default": "0.6.14",
+            "const": "0.6.15",
+            "default": "0.6.15",
             "description": "MXLIMS version for current model",
             "type": "string"
         }

@@ -14,6 +14,6 @@ class BaseMessageData(BaseMessage):
     Base data object for all MXLIMS messages
     """
 
-    version: Literal["0.6.14"] = Field(
-        "0.6.14", description="MXLIMS version for current model"
+    version: Literal["0.6.15"] = Field(
+        "0.6.15", description="MXLIMS version for current model"
     )
