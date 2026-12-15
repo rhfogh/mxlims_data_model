@@ -9,7 +9,6 @@
             "const": "Sample",
             "default": "Sample",
             "description": "The type of the MXLIMS core object referred to",
-            "title": "MxlimsBaseType",
             "type": "string"
         },
         "uuid": {

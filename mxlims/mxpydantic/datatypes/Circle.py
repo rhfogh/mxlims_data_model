@@ -6,15 +6,9 @@ from __future__ import annotations
 from typing import Literal
 
 from mxlims.impl.MxlimsBase import BaseModel
-from pydantic import ConfigDict, Field, PositiveFloat, RootModel
+from pydantic import ConfigDict, Field, PositiveFloat
 
 from .Point import Point
-
-
-class RegionType(RootModel[Literal["circle"]]):
-    root: Literal["circle"] = Field(
-        "circle", description="Type of region", title="Region type"
-    )
 
 
 class Circle(BaseModel):
@@ -26,7 +20,7 @@ class Circle(BaseModel):
         extra="forbid",
     )
     region_type: Literal["circle"] = Field(
-        "circle", alias="regionType", description="Type of region", title="Region type"
+        "circle", alias="regionType", description="Type of region"
     )
     center: Point
     radius: PositiveFloat = Field(..., description="The radius of the circle.")

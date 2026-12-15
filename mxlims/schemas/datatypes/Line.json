@@ -8,7 +8,6 @@
         "regionType": {
             "const": "line",
             "default": "line",
-            "title": "Region type",
             "description": "Type of region",
             "type": "string"
         },

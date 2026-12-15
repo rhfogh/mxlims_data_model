@@ -9,7 +9,6 @@
             "const": "Dataset",
             "default": "Dataset",
             "description": "The type of the MXLIMS core object referred to",
-            "title": "MxlimsBaseType",
             "type": "string"
         },
         "uuid": {

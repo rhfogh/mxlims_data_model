@@ -9,7 +9,6 @@
             "const": "Job",
             "default": "Job",
             "description": "The type of the MXLIMS core object referred to. restricted in specific cases",
-            "title": "MxlimsBaseType",
             "type": "string"
         },
         "uuid": {

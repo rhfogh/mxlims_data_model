@@ -8,7 +8,6 @@
         "regionType": {
             "const": "circle",
             "default": "circle",
-            "title": "Region type",
             "description": "Type of region",
             "type": "string"
         },

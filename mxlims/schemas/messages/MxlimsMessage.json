@@ -12,7 +12,6 @@
     "properties": {
         "Dataset": {
             "description": "idString:object dictionary of Dataset stubs.",
-            "title": "Datasets",
             "type": "object",
             "minProperties": 1,
             "additionalProperties": {
@@ -21,7 +20,6 @@
         },
         "Job": {
             "description": "idString:object dictionary of Job stubs.",
-            "title": "Jobs",
             "type": "object",
             "minProperties": 1,
             "additionalProperties": {
@@ -30,7 +28,6 @@
         },
         "LogisticalSample": {
             "description": "idString:object dictionary of LogisticalSample stubs.",
-            "title": "LogisticalSamples",
             "type": "object",
             "minProperties": 1,
             "additionalProperties": {
@@ -39,7 +36,6 @@
         },
         "Sample": {
             "description": "idString:object dictionary of Sample stubs.",
-            "title": "Samples",
             "minProperties": 1,
             "type": "object",
             "additionalProperties": {

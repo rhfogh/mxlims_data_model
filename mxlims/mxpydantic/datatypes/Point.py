@@ -6,13 +6,7 @@ from __future__ import annotations
 from typing import Literal
 
 from mxlims.impl.MxlimsBase import BaseModel
-from pydantic import ConfigDict, Field, RootModel
-
-
-class RegionType(RootModel[Literal["point"]]):
-    root: Literal["point"] = Field(
-        "point", description="Type of region", title="Region type"
-    )
+from pydantic import ConfigDict, Field
 
 
 class Point(BaseModel):
@@ -24,7 +18,7 @@ class Point(BaseModel):
         extra="forbid",
     )
     region_type: Literal["point"] = Field(
-        "point", alias="regionType", description="Type of region", title="Region type"
+        "point", alias="regionType", description="Type of region"
     )
     x: float = Field(..., description="The X co-ordinate of the point.")
     y: float = Field(..., description="The Y co-ordinate of the point.")

@@ -3,49 +3,13 @@
 
 from __future__ import annotations
 
-from pydantic import ConfigDict, Field, RootModel
+from pydantic import ConfigDict, Field
 
 from ..datatypes.DatasetStub import DatasetStub
 from ..datatypes.JobStub import JobStub
 from ..datatypes.LogisticalSampleStub import LogisticalSampleStub
 from ..datatypes.SampleStub import SampleStub
 from .MxlimsMessageStrict import MxlimsMessageStrict
-
-
-class Datasets(RootModel[dict[str, DatasetStub]]):
-    root: dict[str, DatasetStub] = Field(
-        ...,
-        description="idString:object dictionary of Dataset stubs.",
-        min_length=1,
-        title="Datasets",
-    )
-
-
-class Jobs(RootModel[dict[str, JobStub]]):
-    root: dict[str, JobStub] = Field(
-        ...,
-        description="idString:object dictionary of Job stubs.",
-        min_length=1,
-        title="Jobs",
-    )
-
-
-class LogisticalSamples(RootModel[dict[str, LogisticalSampleStub]]):
-    root: dict[str, LogisticalSampleStub] = Field(
-        ...,
-        description="idString:object dictionary of LogisticalSample stubs.",
-        min_length=1,
-        title="LogisticalSamples",
-    )
-
-
-class Samples(RootModel[dict[str, SampleStub]]):
-    root: dict[str, SampleStub] = Field(
-        ...,
-        description="idString:object dictionary of Sample stubs.",
-        min_length=1,
-        title="Samples",
-    )
 
 
 class MxlimsMessage(MxlimsMessageStrict):
@@ -56,27 +20,27 @@ class MxlimsMessage(MxlimsMessageStrict):
     model_config = ConfigDict(
         extra="forbid",
     )
-    dataset: Datasets | None = Field(
+    dataset: dict[str, DatasetStub] | None = Field(
         default_factory=dict,
         alias="Dataset",
         description="idString:object dictionary of Dataset stubs.",
-        title="Datasets",
+        min_length=1,
     )
-    job: Jobs | None = Field(
+    job: dict[str, JobStub] | None = Field(
         default_factory=dict,
         alias="Job",
         description="idString:object dictionary of Job stubs.",
-        title="Jobs",
+        min_length=1,
     )
-    logistical_sample: LogisticalSamples | None = Field(
+    logistical_sample: dict[str, LogisticalSampleStub] | None = Field(
         default_factory=dict,
         alias="LogisticalSample",
         description="idString:object dictionary of LogisticalSample stubs.",
-        title="LogisticalSamples",
+        min_length=1,
     )
-    sample: Samples | None = Field(
+    sample: dict[str, SampleStub] | None = Field(
         default_factory=dict,
         alias="Sample",
         description="idString:object dictionary of Sample stubs.",
-        title="Samples",
+        min_length=1,
     )
