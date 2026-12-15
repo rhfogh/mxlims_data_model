@@ -16,7 +16,8 @@
             "minProperties": 1,
             "additionalProperties": {
                 "$ref": "../datatypes/DatasetStub.json"
-            }
+            },
+            "x-default_factory": "dict"
         },
         "Job": {
             "description": "idString:object dictionary of Job stubs.",
@@ -24,7 +25,8 @@
             "minProperties": 1,
             "additionalProperties": {
                 "$ref": "../datatypes/JobStub.json"
-            }
+            },
+            "x-default_factory": "dict"
         },
         "LogisticalSample": {
             "description": "idString:object dictionary of LogisticalSample stubs.",
@@ -32,7 +34,8 @@
             "minProperties": 1,
             "additionalProperties": {
                 "$ref": "../datatypes/LogisticalSampleStub.json"
-            }
+            },
+            "x-default_factory": "dict"
         },
         "Sample": {
             "description": "idString:object dictionary of Sample stubs.",
@@ -40,7 +43,8 @@
             "type": "object",
             "additionalProperties": {
                 "$ref": "../datatypes/SampleStub.json"
-            }
+            },
+            "x-default_factory": "dict"
         }
     },
     "unevaluatedProperties": false

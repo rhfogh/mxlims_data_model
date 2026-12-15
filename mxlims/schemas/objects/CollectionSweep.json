@@ -72,21 +72,11 @@
             ]
         }
     },
-    "anyOf": [
-      {
-          "not": {
-              "required": [
-                  "sourceRef"
-              ]
-          }
-      },
-      {
-          "not": {
-              "required": [
-                "derivedFromRef"
-              ]
-          }
-      }
-    ],
+    "not": {
+        "required": [
+            "sourceRef",
+            "derivedFromRef"
+        ]
+    },
     "unevaluatedProperties": false
 }

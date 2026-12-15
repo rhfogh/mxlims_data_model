@@ -30,6 +30,7 @@ from typing import ClassVar, List, Optional, Sequence, TYPE_CHECKING
 
 from ruamel.yaml import YAML
 
+from pydantic import model_serializer, model_validator
 from .MxlimsBase import BaseModel, camel_to_snake, snake_to_camel
 
 if TYPE_CHECKING:
@@ -310,6 +311,33 @@ class MxlimsImplementation(object):
 
 class BaseMessage(BaseModel):
     """Class for basic MxlimsMessage holding message implementation"""
+
+    @model_validator(mode="before")
+    @classmethod
+    def _drop_empty_dictionaries(cls, data):
+        """Treat object dictionaries given as empty (or None) as absent
+
+        so that they get the default, an empty dictionary"""
+        if isinstance(data, dict):
+            data = {
+                key: val
+                for key, val in data.items()
+                if key == "version" or (val is not None and val != {})
+            }
+        return data
+
+    @model_serializer(mode="wrap")
+    def _omit_empty_dictionaries(self, handler):
+        """Leave out object dictionaries that are empty (or None) when serialising
+
+        Message attributes are optional dictionaries; an absent attribute is read
+        in as an empty dictionary, and an empty dictionary must not be written out,
+        as the JSON schema requires at least one entry (minProperties: 1)."""
+        result = handler(self)
+        if isinstance(result, dict):
+            for key in [key for key, val in result.items() if val is None or val == {}]:
+                del result[key]
+        return result
 
     @classmethod
     def from_pydantic_objects(

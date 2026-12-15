@@ -22,8 +22,9 @@ class PlateWellData(BaseModel):
         alias="columnNumber",
         description="<The column number of this well. This is 1-based, so should match the column labels on the plate. This should be validated against the plateType's columns property.",
     )
-    name: str | None = Field(
+    well_name: str | None = Field(
         None,
+        alias="wellName",
         description="A human-friendly well identifier. If present, this should be validated to ensure that it refers to the correct row and column.",
         examples=["H1", "C03"],
     )

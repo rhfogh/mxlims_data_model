@@ -15,7 +15,7 @@
             "description": "<The column number of this well. This is 1-based, so should match the column labels on the plate. This should be validated against the plateType's columns property.",
             "exclusiveMinimum": 0
         },
-        "name": {
+        "wellName": {
             "type": "string",
             "description": "A human-friendly well identifier. If present, this should be validated to ensure that it refers to the correct row and column.",
             "examples": [

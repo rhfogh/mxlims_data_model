@@ -187,6 +187,7 @@ typemap = {
     ('PlateWell', 'columnNumber'): int,
     ('PlateWell', 'name'): str,
     ('PlateWell', 'rowNumber'): int,
+    ('PlateWell', 'wellName'): str,
     ('Puck', 'annotation'): str,
     ('Puck', 'barcode'): str,
     ('Puck', 'name'): str,

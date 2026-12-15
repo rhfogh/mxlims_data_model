@@ -20,25 +20,25 @@ class MxlimsMessage(MxlimsMessageStrict):
     model_config = ConfigDict(
         extra="forbid",
     )
-    dataset: dict[str, DatasetStub] | None = Field(
+    dataset: dict[str, DatasetStub] = Field(
         default_factory=dict,
         alias="Dataset",
         description="idString:object dictionary of Dataset stubs.",
         min_length=1,
     )
-    job: dict[str, JobStub] | None = Field(
+    job: dict[str, JobStub] = Field(
         default_factory=dict,
         alias="Job",
         description="idString:object dictionary of Job stubs.",
         min_length=1,
     )
-    logistical_sample: dict[str, LogisticalSampleStub] | None = Field(
+    logistical_sample: dict[str, LogisticalSampleStub] = Field(
         default_factory=dict,
         alias="LogisticalSample",
         description="idString:object dictionary of LogisticalSample stubs.",
         min_length=1,
     )
-    sample: dict[str, SampleStub] | None = Field(
+    sample: dict[str, SampleStub] = Field(
         default_factory=dict,
         alias="Sample",
         description="idString:object dictionary of Sample stubs.",

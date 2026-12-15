@@ -12,174 +12,174 @@
     "properties": {
         "CollectionSweep": {
             "description": "idString:object dictionary of CollectionSweeps.",
-            "title": "CollectionSweeps",
             "type": "object",
             "minProperties": 1,
             "additionalProperties": {
                 "$ref": "../objects/CollectionSweep.json"
-            }
+            },
+            "x-default_factory": "dict"
         },
         "Crystal": {
             "description": "idString:object dictionary of Crystals.",
-            "title": "Crystals",
             "type": "object",
             "minProperties": 1,
             "additionalProperties": {
                 "$ref": "../objects/Crystal.json"
-            }
+            },
+            "x-default_factory": "dict"
         },
         "Dewar": {
             "description": "idString:object dictionary of Dewars.",
-            "title": "Dewars",
             "type": "object",
             "minProperties": 1,
             "additionalProperties": {
                 "$ref": "../objects/Dewar.json"
-            }
+            },
+            "x-default_factory": "dict"
         },
         "DropRegion": {
             "description": "idString:object dictionary of DropRegions.",
-            "title": "DropRegions",
             "type": "object",
             "minProperties": 1,
             "additionalProperties": {
                 "$ref": "../objects/DropRegion.json"
-            }
+            },
+            "x-default_factory": "dict"
         },
         "Macromolecule": {
             "description": "idString:object dictionary of Macromolecule (reference sample) objects.",
-            "title": "Macromolecules",
             "type": "object",
             "minProperties": 1,
             "additionalProperties": {
                 "$ref": "../objects/Macromolecule.json"
-            }
+            },
+            "x-default_factory": "dict"
         },
         "MacromoleculeSample": {
             "description": "idString:object dictionary of Macromolecule-containing sample objects.",
-            "title": "MacromoleculeSamples",
             "type": "object",
             "minProperties": 1,
             "additionalProperties": {
                 "$ref": "../objects/MacromoleculeSample.json"
-            }
+            },
+            "x-default_factory": "dict"
         },
         "Medium": {
             "description": "idString:object dictionary of Medium (sample) objects.",
-            "title": "Media",
             "type": "object",
             "minProperties": 1,
             "additionalProperties": {
                 "$ref": "../objects/Medium.json"
-            }
+            },
+            "x-default_factory": "dict"
         },
         "MxExperiment": {
             "description": "idString:object dictionary of MxExperiments.",
-            "title": "MxExperiments",
             "type": "object",
             "minProperties": 1,
             "additionalProperties": {
                 "$ref": "../objects/MxExperiment.json"
-            }
+            },
+            "x-default_factory": "dict"
         },
         "MxProcessing": {
             "description": "idString:object dictionary of MxProcessings.",
-            "title": "MxProcessings",
             "type": "object",
             "minProperties": 1,
             "additionalProperties": {
                 "$ref": "../objects/MxProcessing.json"
-            }
+            },
+            "x-default_factory": "dict"
         },
         "MultiPin": {
             "description": "idString:object dictionary of MultiPins.",
-            "title": "MultiPins",
             "type": "object",
             "minProperties": 1,
             "additionalProperties": {
                 "$ref": "../objects/MultiPin.json"
-            }
+            },
+            "x-default_factory": "dict"
         },
         "Pin": {
             "description": "idString:object dictionary of Pins.",
-            "title": "Pins",
             "type": "object",
             "minProperties": 1,
             "additionalProperties": {
                 "$ref": "../objects/Pin.json"
-            }
+            },
+            "x-default_factory": "dict"
         },
         "PinPosition": {
             "description": "idString:object dictionary of PinPositions.",
-            "title": "PinPositions",
             "type": "object",
             "minProperties": 1,
             "additionalProperties": {
                 "$ref": "../objects/PinPosition.json"
-            }
+            },
+            "x-default_factory": "dict"
         },
         "Plate": {
             "description": "idString:object dictionary of Plates.",
-            "title": "Plates",
             "type": "object",
             "minProperties": 1,
             "additionalProperties": {
                 "$ref": "../objects/Plate.json"
-            }
+            },
+            "x-default_factory": "dict"
         },
         "PlateWell": {
             "description": "idString:object dictionary of PlateWells.",
-            "title": "PlateWells",
             "type": "object",
             "minProperties": 1,
             "additionalProperties": {
                 "$ref": "../objects/PlateWell.json"
-            }
+            },
+            "x-default_factory": "dict"
         },
         "Puck": {
             "description": "idString:object dictionary of Pucks.",
-            "title": "Pucks",
             "type": "object",
             "minProperties": 1,
             "additionalProperties": {
                 "$ref": "../objects/Puck.json"
-            }
+            },
+            "x-default_factory": "dict"
         },
         "ReflectionSet": {
             "description": "idString:object dictionary of ReflectionSets.",
-            "title": "ReflectionSets",
             "type": "object",
             "minProperties": 1,
             "additionalProperties": {
                 "$ref": "../objects/ReflectionSet.json"
-            }
+            },
+            "x-default_factory": "dict"
         },
         "Shipment": {
             "description": "idString:object dictionary of Shipments.",
-            "title": "Shipments",
             "minProperties": 1,
             "type": "object",
             "additionalProperties": {
                 "$ref": "../objects/Shipment.json"
-            }
+            },
+            "x-default_factory": "dict"
         },
         "VolumeScan": {
             "description": "idString:object dictionary of VolumeScans.",
-            "title": "VolumeScans",
             "type": "object",
             "minProperties": 1,
             "additionalProperties": {
                 "$ref": "../objects/VolumeScan.json"
-            }
+            },
+            "x-default_factory": "dict"
         },
         "WellDrop": {
             "description": "idString:object dictionary of WellDrops.",
-            "title": "WellDrops",
             "minProperties": 1,
             "type": "object",
             "additionalProperties": {
                 "$ref": "../objects/WellDrop.json"
-            }
+            },
+            "x-default_factory": "dict"
         }
     }
 }

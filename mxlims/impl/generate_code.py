@@ -84,6 +84,9 @@ def generate_mxlims(dirname: str | None = None) -> None :
             if fp0.is_file():
                 os.remove(fp0)
 
+    # Check that ShipmentMessage $defs copies match MxlimsMessageStrict
+    check_shipment_message_defs(mxlims_dir)
+
     # generate Pydantic from schemas
     commands = [
         "datamodel-codegen",
@@ -111,6 +114,10 @@ def generate_mxlims(dirname: str | None = None) -> None :
         "--use-one-literal-as-default",
         "--use-non-positive-negative-number-constrained-types",
         "--collapse-root-models",
+        "--base-class-map",
+        '{"BaseMessageData": "mxlims.impl.MxlimsImplementation.BaseMessage"}',
+        "--field-extra-keys-without-x-prefix",
+        "x-default_factory",
         # "--collapse-root-models-name-strategy",
         # "parent",
         # "--use-root-model-type-alias",
@@ -159,6 +166,38 @@ def generate_mxlims(dirname: str | None = None) -> None :
 
     # Regenerate field name mappings
     generate_fields(mxlims_dir)
+
+def check_shipment_message_defs(mxlims_dir: Path) -> None:
+    """Check that ShipmentMessage $defs are identical to MxlimsMessageStrict properties
+
+    ShipmentMessage.json keeps copies of the MxlimsMessageStrict.json object
+    dictionaries in its $defs (e.g. 'Pins' copies property 'Pin'), instead of
+    referring to MxlimsMessageStrict.json#/properties/Pin. A reference into
+    MxlimsMessageStrict makes datamodel-codegen put RootModel wrapper classes
+    into MxlimsMessageStrict.py, where they shadow the object classes.
+    This check stops the copies drifting apart.
+
+    :param mxlims_dir: path to mxlims working directory
+    :return:
+    """
+    message_dir = mxlims_dir / "mxlims" / "schemas" / "messages"
+    strict = json.loads(
+        (message_dir / "MxlimsMessageStrict.json").read_text(encoding="utf-8")
+    )
+    shipment = json.loads(
+        (message_dir / "ShipmentMessage.json").read_text(encoding="utf-8")
+    )
+    defs = shipment.get("$defs", {})
+    for name, prop in shipment["properties"].items():
+        for member in prop.get("allOf", ()):
+            ref = member.get("$ref", "")
+            if ref.startswith("#/$defs/"):
+                defname = ref[len("#/$defs/"):]
+                if defs.get(defname) != strict["properties"].get(name):
+                    raise ValueError(
+                        f"ShipmentMessage.json $defs/{defname} differs from "
+                        f"MxlimsMessageStrict.json properties/{name}"
+                    )
 
 def convert_array_datatypes(mxlims_dir: Path) -> None:
     """Rewrite generated RootModel classes for array-type datatypes as type aliases
@@ -217,61 +256,25 @@ def post_process_pydantic_file(fpath: Path):
             open(fpath, "w").write(text)
 
 def generate_message_classes(mxlims_dir: Path) -> None:
-    """ Adjust and re-write MxlimsMessage classes
+    """ Adjust and re-write ShipmentMessage class
+
+    HACK, to be removed when ShipmentMessage is reworked
 
     :param mxlims_dir:
     :return:
     """
     emptyfield = ": Any | None = Field("
-    input_dir = mxlims_dir / "mxlims" / "mxpydantic" / "messages"
-    for fp0 in input_dir.iterdir():
-        if fp0.is_file():
-            classname = fp0.stem
-            if classname == "__init__":
-                continue
-            text = fp0.read_text()
-            text = text.replace("BaseModel", "BaseMessage")
-            text = text.replace("MxlimsBase","MxlimsImplementation")
-            text = text.replace("None,", "default_factory=dict,")
-            if "LogisticalSampleData" in text and "PlateWell" in text:
-                print (
-                    "WARNING - HACK - to compensate for code generator bug!"
-                )
-                print (
-                    "replacing 'LogisticalSampleData' with 'PlateWell' in %s.py"
-                    % classname
-                )
-                text = text.replace("LogisticalSampleData","PlateWell")
-            if "ReflectionSet1" in text:
-                print (
-                    "WARNING - HACK. Removing import bug for ReflectionSet from %s.py"
-                    % classname
-                )
-                text = text.replace("ReflectionSet1, ReflectionSet2","ReflectionSet")
-                text = text.replace("ReflectionSet1 | ReflectionSet2","ReflectionSet")
-            if "CollectionSweep1" in text:
-                print (
-                    "WARNING - HACK. Removing import bug for CollectionSweep from %s.py"
-                    % classname
-                )
-                text = text.replace(
-                    "CollectionSweep1, CollectionSweep2","CollectionSweep"
-                )
-                text = text.replace(
-                    "CollectionSweep1 | CollectionSweep2","CollectionSweep"
-                )
-
-            if emptyfield in text:
-                print (
-                    "WARNING - HACK. Removing disallowed fields from %s.py" % classname
-                )
-                lines = text.splitlines()
-                for iii, txt in enumerate(lines):
-                    if emptyfield in txt:
-                        lines[iii] = txt.replace("    ", "    # ", 1)
-                text = "\n".join(lines)
-
-            fp0.write_text(text)
+    fp0 = mxlims_dir / "mxlims" / "mxpydantic" / "messages" / "ShipmentMessage.py"
+    text = fp0.read_text()
+    text = text.replace("None,", "default_factory=dict,")
+    if emptyfield in text:
+        print("WARNING - HACK. Removing disallowed fields from ShipmentMessage.py")
+        lines = text.splitlines()
+        for iii, txt in enumerate(lines):
+            if emptyfield in txt:
+                lines[iii] = txt.replace("    ", "    # ", 1)
+        text = "\n".join(lines)
+    fp0.write_text(text)
 
 def extract_object_schemas(schema_dir: Path) -> dict:
     """Extract model specification schemas and convert to data for code generation
