@@ -84,9 +84,6 @@ def generate_mxlims(dirname: str | None = None) -> None :
             if fp0.is_file():
                 os.remove(fp0)
 
-    # Check that ShipmentMessage $defs copies match MxlimsMessageStrict
-    check_shipment_message_defs(mxlims_dir)
-
     # generate Pydantic from schemas
     commands = [
         "datamodel-codegen",
@@ -153,9 +150,6 @@ def generate_mxlims(dirname: str | None = None) -> None :
         if fp0.is_file():
             os.remove(fp0)
 
-    # Generate MXLIMS Message classes
-    generate_message_classes(mxlims_dir)
-
     # HACK - replace RootModel classes for array datatypes (ThreeVector etc.)
     # by Annotated type aliases
     convert_array_datatypes(mxlims_dir)
@@ -166,38 +160,6 @@ def generate_mxlims(dirname: str | None = None) -> None :
 
     # Regenerate field name mappings
     generate_fields(mxlims_dir)
-
-def check_shipment_message_defs(mxlims_dir: Path) -> None:
-    """Check that ShipmentMessage $defs are identical to MxlimsMessageStrict properties
-
-    ShipmentMessage.json keeps copies of the MxlimsMessageStrict.json object
-    dictionaries in its $defs (e.g. 'Pins' copies property 'Pin'), instead of
-    referring to MxlimsMessageStrict.json#/properties/Pin. A reference into
-    MxlimsMessageStrict makes datamodel-codegen put RootModel wrapper classes
-    into MxlimsMessageStrict.py, where they shadow the object classes.
-    This check stops the copies drifting apart.
-
-    :param mxlims_dir: path to mxlims working directory
-    :return:
-    """
-    message_dir = mxlims_dir / "mxlims" / "schemas" / "messages"
-    strict = json.loads(
-        (message_dir / "MxlimsMessageStrict.json").read_text(encoding="utf-8")
-    )
-    shipment = json.loads(
-        (message_dir / "ShipmentMessage.json").read_text(encoding="utf-8")
-    )
-    defs = shipment.get("$defs", {})
-    for name, prop in shipment["properties"].items():
-        for member in prop.get("allOf", ()):
-            ref = member.get("$ref", "")
-            if ref.startswith("#/$defs/"):
-                defname = ref[len("#/$defs/"):]
-                if defs.get(defname) != strict["properties"].get(name):
-                    raise ValueError(
-                        f"ShipmentMessage.json $defs/{defname} differs from "
-                        f"MxlimsMessageStrict.json properties/{name}"
-                    )
 
 def convert_array_datatypes(mxlims_dir: Path) -> None:
     """Rewrite generated RootModel classes for array-type datatypes as type aliases
@@ -254,27 +216,6 @@ def post_process_pydantic_file(fpath: Path):
         if "AnyUrl" in text:
             text = text.replace("AnyUrl", "HttpUrl")
             open(fpath, "w").write(text)
-
-def generate_message_classes(mxlims_dir: Path) -> None:
-    """ Adjust and re-write ShipmentMessage class
-
-    HACK, to be removed when ShipmentMessage is reworked
-
-    :param mxlims_dir:
-    :return:
-    """
-    emptyfield = ": Any | None = Field("
-    fp0 = mxlims_dir / "mxlims" / "mxpydantic" / "messages" / "ShipmentMessage.py"
-    text = fp0.read_text()
-    text = text.replace("None,", "default_factory=dict,")
-    if emptyfield in text:
-        print("WARNING - HACK. Removing disallowed fields from ShipmentMessage.py")
-        lines = text.splitlines()
-        for iii, txt in enumerate(lines):
-            if emptyfield in txt:
-                lines[iii] = txt.replace("    ", "    # ", 1)
-        text = "\n".join(lines)
-    fp0.write_text(text)
 
 def extract_object_schemas(schema_dir: Path) -> dict:
     """Extract model specification schemas and convert to data for code generation

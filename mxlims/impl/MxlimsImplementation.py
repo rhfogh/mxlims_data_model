@@ -348,19 +348,22 @@ class BaseMessage(BaseModel):
         :param contents:
         :return:
         """
-        result  = cls()
+        # Collect contents first, and validate at the end,
+        # as some message classes (e.g. ShipmentMessage) have required fields
+        message_dict = {}
         for obj in contents:
             camel_type = obj.mxlims_type
             snake_type = camel_to_snake(camel_type)
-            objdict = getattr(result, snake_type, None)
-            if objdict is None:
+            field_info = cls.model_fields.get(snake_type)
+            if field_info is None:
                 raise ValueError(
                     f"Message {cls.__name__} cannot contain {camel_type} "
                 )
             else:
+                objdict = message_dict.setdefault(field_info.alias or snake_type, {})
                 ind = len(objdict) + 1
                 objdict[f"{camel_type}{ind}"] = obj
-        return result
+        return cls.model_validate(message_dict)
 
     @classmethod
     def from_message_file(
@@ -380,12 +383,11 @@ class BaseMessage(BaseModel):
         Returns:
 
         """
-        temp_message = cls()
         message_dict = json.loads(message_path.read_text())
         to_import_json(message_dict, uuid_clash_mode=uuid_clash_mode)
         for tag in message_dict:
             snaketag = camel_to_snake(tag)
-            if not hasattr(temp_message, snaketag):
+            if snaketag not in cls.model_fields:
                 raise ValueError(
                     f"class {cls.__name__} does not have attribute {snaketag}"
                 )

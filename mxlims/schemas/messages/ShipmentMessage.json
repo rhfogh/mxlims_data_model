@@ -6,299 +6,12 @@
     "type": "object",
     "allOf": [
         {
-            "$ref": "../messages/BaseMessageData.json"
+            "$ref": "MxlimsMessageStrict.json"
         }
     ],
     "properties": {
         "Shipment": {
-            "allOf": [
-                {
-                    "$ref": "#/$defs/Shipments"
-                }
-            ],
-            "maxProperties": 1,
-            "additionalProperties": {
-                "required": [
-                    "labContactOutbound",
-                    "labContactReturn"
-                ]
-            }
-        },
-        "Plate": {
-            "allOf": [
-                {
-                    "$ref": "#/$defs/Plates"
-                }
-            ],
-            "additionalProperties": {
-                "required": [
-                    "containerRef",
-                    "barcode",
-                    "plateType"
-                ]
-            }
-        },
-        "PlateWell": {
-            "allOf": [
-                {
-                    "$ref": "#/$defs/PlateWells"
-                }
-            ],
-            "additionalProperties": {
-                "required": [
-                    "containerRef"
-                ]
-            }
-        },
-        "WellDrop": {
-            "allOf": [
-                {
-                    "$ref": "#/$defs/WellDrops"
-                }
-            ],
-            "additionalProperties": {
-                "required": [
-                    "containerRef"
-                ]
-            }
-        },
-        "DropRegion": {
-            "allOf": [
-                {
-                    "$ref": "#/$defs/DropRegions"
-                }
-            ],
-            "additionalProperties": {
-                "required": [
-                    "containerRef"
-                ]
-            }
-        },
-        "Dewar": {
-            "allOf": [
-                {
-                    "$ref": "#/$defs/Dewars"
-                }
-            ],
-            "additionalProperties": {
-                "required": [
-                    "containerRef"
-                ]
-            }
-        },
-        "Puck": {
-            "allOf": [
-                {
-                    "$ref": "#/$defs/Pucks"
-                }
-            ],
-            "additionalProperties": {
-                "required": [
-                    "containerRef"
-                ]
-            }
-        },
-        "MultiPin": {
-            "allOf": [
-                {
-                    "$ref": "#/$defs/MultiPins"
-                }
-            ],
-            "additionalProperties": {
-                "required": [
-                    "containerRef"
-                ]
-            }
-        },
-        "Pin": {
-            "allOf": [
-                {
-                    "$ref": "#/$defs/Pins"
-                }
-            ],
-            "additionalProperties": {
-                "required": [
-                    "containerRef"
-                ]
-            }
-        },
-        "PinPosition": {
-            "allOf": [
-                {
-                    "$ref": "#/$defs/PinPositions"
-                }
-            ],
-            "additionalProperties": {
-                "required": [
-                    "containerRef",
-                    "sampleRef"
-                ]
-            }
-        },
-        "MacromoleculeSample": {
-            "allOf": [
-                {
-                    "$ref": "#/$defs/MacromoleculeSamples"
-                }
-            ],
-            "additionalProperties": {
-                "required": [
-                    "name",
-                    "parentSampleRef"
-                ],
-                "properties": {
-                    "macromolecule": {
-                        "required": [
-                            "acronym"
-                        ]
-                    }
-                }
-            }
-        },
-        "Macromolecule": {
-            "allOf": [
-                {
-                    "$ref": "#/$defs/Macromolecules"
-                }
-            ],
-            "additionalProperties": {
-                "required": [
-                    "acronym"
-                ]
-            }
-        },
-        "Crystal": {
-            "allOf": [
-                {
-                    "$ref": "#/$defs/Crystals"
-                }
-            ],
-            "additionalProperties": {
-                "required": [
-                    "containerRef",
-                    "sampleRef",
-                    "name"
-                ]
-            }
-        }
-    },
-    "$defs": {
-        "Shipments": {
-            "description": "idString:object dictionary of Shipments.",
-            "minProperties": 1,
-            "type": "object",
-            "additionalProperties": {
-                "$ref": "../objects/Shipment.json"
-            },
-            "x-default_factory": "dict"
-        },
-        "Plates": {
-            "description": "idString:object dictionary of Plates.",
-            "type": "object",
-            "minProperties": 1,
-            "additionalProperties": {
-                "$ref": "../objects/Plate.json"
-            },
-            "x-default_factory": "dict"
-        },
-        "PlateWells": {
-            "description": "idString:object dictionary of PlateWells.",
-            "type": "object",
-            "minProperties": 1,
-            "additionalProperties": {
-                "$ref": "../objects/PlateWell.json"
-            },
-            "x-default_factory": "dict"
-        },
-        "WellDrops": {
-            "description": "idString:object dictionary of WellDrops.",
-            "minProperties": 1,
-            "type": "object",
-            "additionalProperties": {
-                "$ref": "../objects/WellDrop.json"
-            },
-            "x-default_factory": "dict"
-        },
-        "DropRegions": {
-            "description": "idString:object dictionary of DropRegions.",
-            "type": "object",
-            "minProperties": 1,
-            "additionalProperties": {
-                "$ref": "../objects/DropRegion.json"
-            },
-            "x-default_factory": "dict"
-        },
-        "Dewars": {
-            "description": "idString:object dictionary of Dewars.",
-            "type": "object",
-            "minProperties": 1,
-            "additionalProperties": {
-                "$ref": "../objects/Dewar.json"
-            },
-            "x-default_factory": "dict"
-        },
-        "Pucks": {
-            "description": "idString:object dictionary of Pucks.",
-            "type": "object",
-            "minProperties": 1,
-            "additionalProperties": {
-                "$ref": "../objects/Puck.json"
-            },
-            "x-default_factory": "dict"
-        },
-        "MultiPins": {
-            "description": "idString:object dictionary of MultiPins.",
-            "type": "object",
-            "minProperties": 1,
-            "additionalProperties": {
-                "$ref": "../objects/MultiPin.json"
-            },
-            "x-default_factory": "dict"
-        },
-        "Pins": {
-            "description": "idString:object dictionary of Pins.",
-            "type": "object",
-            "minProperties": 1,
-            "additionalProperties": {
-                "$ref": "../objects/Pin.json"
-            },
-            "x-default_factory": "dict"
-        },
-        "PinPositions": {
-            "description": "idString:object dictionary of PinPositions.",
-            "type": "object",
-            "minProperties": 1,
-            "additionalProperties": {
-                "$ref": "../objects/PinPosition.json"
-            },
-            "x-default_factory": "dict"
-        },
-        "MacromoleculeSamples": {
-            "description": "idString:object dictionary of Macromolecule-containing sample objects.",
-            "type": "object",
-            "minProperties": 1,
-            "additionalProperties": {
-                "$ref": "../objects/MacromoleculeSample.json"
-            },
-            "x-default_factory": "dict"
-        },
-        "Macromolecules": {
-            "description": "idString:object dictionary of Macromolecule (reference sample) objects.",
-            "type": "object",
-            "minProperties": 1,
-            "additionalProperties": {
-                "$ref": "../objects/Macromolecule.json"
-            },
-            "x-default_factory": "dict"
-        },
-        "Crystals": {
-            "description": "idString:object dictionary of Crystals.",
-            "type": "object",
-            "minProperties": 1,
-            "additionalProperties": {
-                "$ref": "../objects/Crystal.json"
-            },
-            "x-default_factory": "dict"
+            "maxProperties": 1
         }
     },
     "required": [
@@ -306,66 +19,187 @@
         "MacromoleculeSample",
         "Macromolecule"
     ],
-    "oneOf": [
-        {
-            "$comment": "This is a frozen-crystal shipment of dewars, pucks and traditional one-position loops. PinPositions are not allowed, and Pins must have a sampleRef",
-            "title": "PinShipment",
-            "required": [
-                "Dewar",
-                "Puck",
-                "Pin"
-            ],
-            "properties": {
-                "MultiPin": false,
-                "PinPosition": false,
-                "Plate": false,
-                "PlateWell": false,
-                "WellDrop": false,
-                "DropRegion": false,
-                "Pin": {
-                    "additionalProperties": {
-                        "required": [
-                            "sampleRef"
-                        ]
+    "$comment": "The constraints inside 'then' are applied by JSON schema validation, but are ignored by the Pydantic code generator, which would otherwise create duplicate object classes. Object types that may never appear in a ShipmentMessage are set to false in 'then/properties'. To add a new kind of shipment, add an entry to 'then/anyOf': required object types in 'required', disallowed object types set to false in 'properties', and further constraints on the objects of a given type in 'properties' as for the 'Pin' constraint in PinShipment.",
+    "if": {
+        "required": [
+            "Shipment"
+        ]
+    },
+    "then": {
+        "properties": {
+            "CollectionSweep": false,
+            "Medium": false,
+            "MxExperiment": false,
+            "MxProcessing": false,
+            "ReflectionSet": false,
+            "VolumeScan": false,
+            "Shipment": {
+                "additionalProperties": {
+                    "required": [
+                        "labContactOutbound",
+                        "labContactReturn"
+                    ]
+                }
+            },
+            "Plate": {
+                "additionalProperties": {
+                    "required": [
+                        "containerRef",
+                        "barcode",
+                        "plateType"
+                    ]
+                }
+            },
+            "PlateWell": {
+                "additionalProperties": {
+                    "required": [
+                        "containerRef"
+                    ]
+                }
+            },
+            "WellDrop": {
+                "additionalProperties": {
+                    "required": [
+                        "containerRef"
+                    ]
+                }
+            },
+            "DropRegion": {
+                "additionalProperties": {
+                    "required": [
+                        "containerRef"
+                    ]
+                }
+            },
+            "Dewar": {
+                "additionalProperties": {
+                    "required": [
+                        "containerRef"
+                    ]
+                }
+            },
+            "Puck": {
+                "additionalProperties": {
+                    "required": [
+                        "containerRef"
+                    ]
+                }
+            },
+            "MultiPin": {
+                "additionalProperties": {
+                    "required": [
+                        "containerRef"
+                    ]
+                }
+            },
+            "Pin": {
+                "additionalProperties": {
+                    "required": [
+                        "containerRef"
+                    ]
+                }
+            },
+            "PinPosition": {
+                "additionalProperties": {
+                    "required": [
+                        "containerRef",
+                        "sampleRef"
+                    ]
+                }
+            },
+            "MacromoleculeSample": {
+                "additionalProperties": {
+                    "required": [
+                        "name",
+                        "parentSampleRef"
+                    ],
+                    "properties": {
+                        "macromolecule": {
+                            "required": [
+                                "acronym"
+                            ]
+                        }
                     }
+                }
+            },
+            "Macromolecule": {
+                "additionalProperties": {
+                    "required": [
+                        "acronym"
+                    ]
+                }
+            },
+            "Crystal": {
+                "additionalProperties": {
+                    "required": [
+                        "containerRef",
+                        "sampleRef",
+                        "name"
+                    ]
                 }
             }
         },
-        {
-            "$comment": "This is a frozen-crystal shipment of dewars, pucks and multi-position pins. Single-position actual pins must be declared as MultiPins with one pin position, and PinPositions are required",
-            "title": "MultiPinShipment",
-            "required": [
-                "Dewar",
-                "Puck",
-                "MultiPin",
-                "PinPosition"
-            ],
-            "properties": {
-                "Pin": false,
-                "Plate": false,
-                "PlateWell": false,
-                "WellDrop": false,
-                "DropRegion": false
+        "anyOf": [
+            {
+                "$comment": "This is a frozen-crystal shipment of dewars, pucks and traditional one-position loops. PinPositions are not allowed, and Pins must have a sampleRef",
+                "title": "PinShipment",
+                "required": [
+                    "Dewar",
+                    "Puck",
+                    "Pin"
+                ],
+                "properties": {
+                    "MultiPin": false,
+                    "PinPosition": false,
+                    "Plate": false,
+                    "PlateWell": false,
+                    "WellDrop": false,
+                    "DropRegion": false,
+                    "Pin": {
+                        "additionalProperties": {
+                            "required": [
+                                "sampleRef"
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                "$comment": "This is a frozen-crystal shipment of dewars, pucks and multi-position pins. Single-position actual pins must be declared as MultiPins with one pin position, and PinPositions are required",
+                "title": "MultiPinShipment",
+                "required": [
+                    "Dewar",
+                    "Puck",
+                    "MultiPin",
+                    "PinPosition"
+                ],
+                "properties": {
+                    "Pin": false,
+                    "Plate": false,
+                    "PlateWell": false,
+                    "WellDrop": false,
+                    "DropRegion": false
+                }
+            },
+            {
+                "$comment": "This is a shipment of plates",
+                "title": "PlateShipment",
+                "required": [
+                    "Plate",
+                    "PlateWell",
+                    "WellDrop",
+                    "DropRegion",
+                    "Crystal"
+                ],
+                "properties": {
+                    "Dewar": false,
+                    "Puck": false,
+                    "Pin": false,
+                    "MultiPin": false,
+                    "PinPosition": false
+                }
             }
-        },
-        {
-            "$comment": "This is a shipment of plates",
-            "title": "PlateShipment",
-            "required": [
-                "Plate",
-                "PlateWell",
-                "WellDrop",
-                "DropRegion",
-                "Crystal"
-            ],
-            "properties": {
-                "Dewar": false,
-                "Puck": false,
-                "Pin": false,
-                "MultiPin": false,
-                "PinPosition": false
-            }
-        }
-    ],
+        ]
+    },
     "unevaluatedProperties": false
 }

@@ -3,123 +3,15 @@
 
 from __future__ import annotations
 
-from typing import Any
+from pydantic import ConfigDict, Field
 
-from pydantic import ConfigDict, Field, RootModel
-
-from ..objects.Crystal import Crystal
-from ..objects.Dewar import Dewar
-from ..objects.DropRegion import DropRegion
 from ..objects.Macromolecule import Macromolecule
 from ..objects.MacromoleculeSample import MacromoleculeSample
-from ..objects.MultiPin import MultiPin
-from ..objects.Pin import Pin
-from ..objects.PinPosition import PinPosition
-from ..objects.Plate import Plate
-from ..objects.PlateWell import PlateWell
-from ..objects.Puck import Puck
 from ..objects.Shipment import Shipment
-from ..objects.WellDrop import WellDrop
-from .BaseMessageData import BaseMessageData
+from .MxlimsMessageStrict import MxlimsMessageStrict
 
 
-class PlateWells(RootModel[dict[str, PlateWell]]):
-    """
-    idString:object dictionary of PlateWells.
-    """
-
-    root: dict[str, PlateWell] = Field(..., min_length=1)
-
-
-class Pucks(RootModel[dict[str, Puck]]):
-    """
-    idString:object dictionary of Pucks.
-    """
-
-    root: dict[str, Puck] = Field(..., min_length=1)
-
-
-class MultiPins(RootModel[dict[str, MultiPin]]):
-    """
-    idString:object dictionary of MultiPins.
-    """
-
-    root: dict[str, MultiPin] = Field(..., min_length=1)
-
-
-class Pins(RootModel[dict[str, Pin]]):
-    """
-    idString:object dictionary of Pins.
-    """
-
-    root: dict[str, Pin] = Field(..., min_length=1)
-
-
-class PinPositions(RootModel[dict[str, PinPosition]]):
-    """
-    idString:object dictionary of PinPositions.
-    """
-
-    root: dict[str, PinPosition] = Field(..., min_length=1)
-
-
-class MacromoleculeSamples(RootModel[dict[str, MacromoleculeSample]]):
-    """
-    idString:object dictionary of Macromolecule-containing sample objects.
-    """
-
-    root: dict[str, MacromoleculeSample] = Field(..., min_length=1)
-
-
-class Macromolecules(RootModel[dict[str, Macromolecule]]):
-    """
-    idString:object dictionary of Macromolecule (reference sample) objects.
-    """
-
-    root: dict[str, Macromolecule] = Field(..., min_length=1)
-
-
-class Shipments(RootModel[dict[str, Shipment]]):
-    """
-    idString:object dictionary of Shipments.
-    """
-
-    root: dict[str, Shipment] = Field(..., min_length=1)
-
-
-class Plates(RootModel[dict[str, Plate]]):
-    """
-    idString:object dictionary of Plates.
-    """
-
-    root: dict[str, Plate] = Field(..., min_length=1)
-
-
-class WellDrops(RootModel[dict[str, WellDrop]]):
-    """
-    idString:object dictionary of WellDrops.
-    """
-
-    root: dict[str, WellDrop] = Field(..., min_length=1)
-
-
-class Dewars(RootModel[dict[str, Dewar]]):
-    """
-    idString:object dictionary of Dewars.
-    """
-
-    root: dict[str, Dewar] = Field(..., min_length=1)
-
-
-class Crystals(RootModel[dict[str, Crystal]]):
-    """
-    idString:object dictionary of Crystals.
-    """
-
-    root: dict[str, Crystal] = Field(..., min_length=1)
-
-
-class PinShipment(BaseMessageData):
+class ShipmentMessage(MxlimsMessageStrict):
     """
     Message containing a shipment of either frozen crystals or crystallization plates
     """
@@ -127,78 +19,22 @@ class PinShipment(BaseMessageData):
     model_config = ConfigDict(
         extra="forbid",
     )
-    shipment: Shipments = Field(..., alias="Shipment")
-    # plate: Any | None = Field(default_factory=dict, alias="Plate")
-    # plate_well: Any | None = Field(default_factory=dict, alias="PlateWell")
-    # well_drop: Any | None = Field(default_factory=dict, alias="WellDrop")
-    # drop_region: Any | None = Field(default_factory=dict, alias="DropRegion")
-    dewar: Dewars = Field(..., alias="Dewar")
-    puck: Pucks = Field(..., alias="Puck")
-    # multi_pin: Any | None = Field(default_factory=dict, alias="MultiPin")
-    pin: Pins = Field(..., alias="Pin")
-    # pin_position: Any | None = Field(default_factory=dict, alias="PinPosition")
-    macromolecule_sample: MacromoleculeSamples = Field(..., alias="MacromoleculeSample")
-    macromolecule: Macromolecules = Field(..., alias="Macromolecule")
-    crystal: Crystals | None = Field(default_factory=dict, alias="Crystal")
-
-
-class MultiPinShipment(BaseMessageData):
-    """
-    Message containing a shipment of either frozen crystals or crystallization plates
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-    )
-    shipment: Shipments = Field(..., alias="Shipment")
-    # plate: Any | None = Field(default_factory=dict, alias="Plate")
-    # plate_well: Any | None = Field(default_factory=dict, alias="PlateWell")
-    # well_drop: Any | None = Field(default_factory=dict, alias="WellDrop")
-    # drop_region: Any | None = Field(default_factory=dict, alias="DropRegion")
-    dewar: Dewars = Field(..., alias="Dewar")
-    puck: Pucks = Field(..., alias="Puck")
-    multi_pin: MultiPins = Field(..., alias="MultiPin")
-    # pin: Any | None = Field(default_factory=dict, alias="Pin")
-    pin_position: PinPositions = Field(..., alias="PinPosition")
-    macromolecule_sample: MacromoleculeSamples = Field(..., alias="MacromoleculeSample")
-    macromolecule: Macromolecules = Field(..., alias="Macromolecule")
-    crystal: Crystals | None = Field(default_factory=dict, alias="Crystal")
-
-
-class DropRegions(RootModel[dict[str, DropRegion]]):
-    """
-    idString:object dictionary of DropRegions.
-    """
-
-    root: dict[str, DropRegion] = Field(..., min_length=1)
-
-
-class PlateShipment(BaseMessageData):
-    """
-    Message containing a shipment of either frozen crystals or crystallization plates
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-    )
-    shipment: Shipments = Field(..., alias="Shipment")
-    plate: Plates = Field(..., alias="Plate")
-    plate_well: PlateWells = Field(..., alias="PlateWell")
-    well_drop: WellDrops = Field(..., alias="WellDrop")
-    drop_region: DropRegions = Field(..., alias="DropRegion")
-    # dewar: Any | None = Field(default_factory=dict, alias="Dewar")
-    # puck: Any | None = Field(default_factory=dict, alias="Puck")
-    # multi_pin: Any | None = Field(default_factory=dict, alias="MultiPin")
-    # pin: Any | None = Field(default_factory=dict, alias="Pin")
-    # pin_position: Any | None = Field(default_factory=dict, alias="PinPosition")
-    macromolecule_sample: MacromoleculeSamples = Field(..., alias="MacromoleculeSample")
-    macromolecule: Macromolecules = Field(..., alias="Macromolecule")
-    crystal: Crystals = Field(..., alias="Crystal")
-
-
-class ShipmentMessage(RootModel[PinShipment | MultiPinShipment | PlateShipment]):
-    root: PinShipment | MultiPinShipment | PlateShipment = Field(
+    shipment: dict[str, Shipment] = Field(
         ...,
-        description="Message containing a shipment of either frozen crystals or crystallization plates",
-        title="ShipmentMessage",
+        alias="Shipment",
+        description="idString:object dictionary of Shipments.",
+        max_length=1,
+        min_length=1,
+    )
+    macromolecule_sample: dict[str, MacromoleculeSample] = Field(
+        ...,
+        alias="MacromoleculeSample",
+        description="idString:object dictionary of Macromolecule-containing sample objects.",
+        min_length=1,
+    )
+    macromolecule: dict[str, Macromolecule] = Field(
+        ...,
+        alias="Macromolecule",
+        description="idString:object dictionary of Macromolecule (reference sample) objects.",
+        min_length=1,
     )
