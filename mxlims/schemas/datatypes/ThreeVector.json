@@ -1,0 +1,12 @@
+{
+    "$id": "https://mxlims.org/schemas/datatypes/ThreeVector.json",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "description": "A list of exactly three floats",
+    "title": "ThreeVector",
+    "type": "array",
+    "items": {
+        "type": "number"
+    },
+    "minItems": 3,
+    "maxItems": 3
+}

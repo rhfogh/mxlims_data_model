@@ -4,14 +4,7 @@
 from __future__ import annotations
 
 from mxlims.impl.MxlimsBase import BaseModel
-from pydantic import (
-    Field,
-    NonNegativeInt,
-    PositiveFloat,
-    PositiveInt,
-    RootModel,
-    confloat,
-)
+from pydantic import Field, NonNegativeInt, PositiveFloat, PositiveInt, confloat
 
 from ..datatypes.Enumerations import (
     PdbxSignalType,
@@ -19,18 +12,12 @@ from ..datatypes.Enumerations import (
     ReflectionFileType,
     SpaceGroupName,
 )
+from ..datatypes.PairOfInt import PairOfInt
+from ..datatypes.PairOfPosFloats import PairOfPosFloats
 from ..datatypes.ReflectionStatistics import ReflectionStatistics
 from ..datatypes.ResolutionCutoffs import ResolutionCutoffs
 from ..datatypes.Tensor import Tensor
 from ..datatypes.UnitCell import UnitCell
-
-
-class ReflectionStatisticsShells(RootModel[list[ReflectionStatistics]]):
-    root: list[ReflectionStatistics] = Field(
-        ...,
-        description="Reflection statistics per resolution shell",
-        title="Reflection Statistics Shells",
-    )
 
 
 class ReflectionSetData(BaseModel):
@@ -94,28 +81,22 @@ class ReflectionSetData(BaseModel):
         description="Total number of unique reflections, matches mmCIF item reflns.number_obs (https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns.number_obs.html)",
         title="Number Reflections Unique",
     )
-    h_index_range: list[int] | None = Field(
+    h_index_range: PairOfInt | None = Field(
         None,
         alias="hIndexRange",
         description="low and high limit on Miller index h, matches mmCIF item reflns.limit_h_min (https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns.limit_h_min.html) and reflns.limit_h_max (https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns.limit_h_max.html)",
-        max_length=2,
-        min_length=2,
         title="H Index Range",
     )
-    k_index_range: list[int] | None = Field(
+    k_index_range: PairOfInt | None = Field(
         None,
         alias="kIndexRange",
         description="low and high limit on Miller index k, matches mmCIF item reflns.limit_k_min (https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns.limit_k_min.html) and reflns.limit_k_max (https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns.limit_k_max.html)",
-        max_length=2,
-        min_length=2,
         title="K Index Range",
     )
-    l_index_range: list[int] | None = Field(
+    l_index_range: PairOfInt | None = Field(
         None,
         alias="lIndexRange",
         description="low and high limit on Miller index l, matches mmCIF item reflns.limit_l_min (https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns.limit_l_min.html) and reflns.limit_l_max (https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns.limit_l_max.html)",
-        max_length=2,
-        min_length=2,
         title="L Index Range",
     )
     possible_twinning: bool | None = Field(
@@ -135,11 +116,10 @@ class ReflectionSetData(BaseModel):
         alias="reflectionStatisticsOverall",
         description="Reflection statistics for all processed reflections",
     )
-    reflection_statistics_shells: ReflectionStatisticsShells | None = Field(
+    reflection_statistics_shells: list[ReflectionStatistics] | None = Field(
         None,
         alias="reflectionStatisticsShells",
         description="Reflection statistics per resolution shell",
-        title="Reflection Statistics Shells",
     )
     signal_type: PdbxSignalType | None = Field(
         None,
@@ -178,17 +158,15 @@ class ReflectionSetData(BaseModel):
         description="Number of reflections per bin per sweep (in multi-sweep experiment)",
         title="Reflections Per Bin Per Sweep",
     )
-    resolution_rings_detected: list[list[PositiveFloat]] | None = Field(
+    resolution_rings_detected: list[PairOfPosFloats] | None = Field(
         None,
         alias="resolutionRingsDetected",
         description="Resolution rings detected as originating from ice, powder diffraction etc.; given as a pair of floats (A) with decreasing value, i.e. low- and high-resolution limits",
-        title="Resolution Rings Detected",
     )
-    resolution_rings_excluded: list[list[PositiveFloat]] | None = Field(
+    resolution_rings_excluded: list[PairOfPosFloats] | None = Field(
         None,
         alias="resolutionRingsExcluded",
         description="Resolution rings excluded from calculation; given as a pair of floats (A) with decreasing value, i.e. low- and high-resolution limits)",
-        title="Resolution Rings Excluded",
     )
     file_type: ReflectionFileType | None = Field(
         None, alias="fileType", description="Type of file"

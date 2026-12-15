@@ -6,6 +6,8 @@ from __future__ import annotations
 from mxlims.impl.MxlimsBase import BaseModel
 from pydantic import Field, NonNegativeInt, PositiveFloat, PositiveInt, confloat
 
+from ..datatypes.PairOfFloats import PairOfFloats
+from ..datatypes.PairOfPosFloats import PairOfPosFloats
 from ..datatypes.Scan import Scan
 
 
@@ -61,12 +63,10 @@ class CollectionSweepData(BaseModel):
         description="Number of scanned lines used for mesh scans. Must divide numberImages",
         title="Number Lines",
     )
-    mesh_range: list[PositiveFloat] | None = Field(
+    mesh_range: PairOfPosFloats | None = Field(
         None,
         alias="meshRange",
         description="Mesh scan range (horizontal, vertical) in mm",
-        max_length=2,
-        min_length=2,
         title="Mesh Range",
     )
     energy: PositiveFloat | None = Field(
@@ -86,20 +86,16 @@ class CollectionSweepData(BaseModel):
         description="Region-of-interest mode of detector. Should be made into an enumeration",
         title="Detector Roi Mode",
     )
-    beam_position: list[float] | None = Field(
+    beam_position: PairOfFloats | None = Field(
         None,
         alias="beamPosition",
         description="x,y position of the beam on the detector in pixels",
-        max_length=2,
-        min_length=2,
         title="Beam Position",
     )
-    beam_size: list[PositiveFloat] | None = Field(
+    beam_size: PairOfPosFloats | None = Field(
         None,
         alias="beamSize",
         description="x,y size of the beam on the detector in mm",
-        max_length=2,
-        min_length=2,
         title="Beam Size",
     )
     beam_shape: str | None = Field(

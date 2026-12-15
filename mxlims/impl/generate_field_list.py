@@ -164,7 +164,10 @@ def get_type_desc(adict: dict, datatypes: dict) -> Dict[str, str]:
         dtt = datatypes.get(typ)
         if dtt:
             typ2 = dtt.get("type")
-            if typ2 != "object":
+            if typ2 == "array":
+                # Fixed-length list datatype, e.g. ThreeVector
+                typ, basetype = _array_datatype_type(dtt, type_remap)
+            elif typ2 != "object":
                 typ = type_remap.get(typ2, typ2)
     elif "oneOf" in adict:
         typs = []
@@ -184,8 +187,13 @@ def get_type_desc(adict: dict, datatypes: dict) -> Dict[str, str]:
                 basetype = typ2
                 if not typ2:
                     typ2 = items["$ref"].split("/")[-1].split(".")[0]
-                    typ2 = type_remap.get(typ2, typ2)
-                    basetype = typ2
+                    dtt = datatypes.get(typ2)
+                    if dtt and dtt.get("type") == "array":
+                        # List of fixed-length list datatypes, e.g. ThreeVector
+                        typ2, basetype = _array_datatype_type(dtt, type_remap)
+                    else:
+                        typ2 = type_remap.get(typ2, typ2)
+                        basetype = typ2
                 elif typ2 == "List":
                     typ3 = items["items"].get("type")
                     typ3 = type_remap.get(typ3, typ3)
@@ -233,6 +241,13 @@ def get_type_desc(adict: dict, datatypes: dict) -> Dict[str, str]:
         "description": desc,
         "basetype": basetype or typ,
     }
+
+
+def _array_datatype_type(dtt: dict, type_remap: dict) -> tuple[str, str]:
+    """Type string and basetype for an array-type datatype (e.g. ThreeVector)"""
+    itemtype = dtt["items"]["type"]
+    itemtype = type_remap.get(itemtype, itemtype)
+    return f"List[{itemtype}]", itemtype
 
 
 if __name__ == "__main__":

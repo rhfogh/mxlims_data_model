@@ -53,13 +53,11 @@
             "title": "Number Lines"
         },
         "meshRange": {
-            "maxItems": 2,
-            "minItems": 2,
-            "items": {
-                "type": "number",
-                "exclusiveMinimum": 0
-            },
-            "type": "array",
+            "allOf": [
+                {
+                    "$ref": "../datatypes/PairOfPosFloats.json"
+                }
+            ],
             "description": "Mesh scan range (horizontal, vertical) in mm",
             "title": "Mesh Range"
         },
@@ -88,23 +86,20 @@
             "title": "Detector Roi Mode"
         },
         "beamPosition": {
-            "maxItems": 2,
-            "minItems": 2,
-            "items": {
-                "type": "number"
-            },
-            "type": "array",
+            "allOf": [
+                {
+                    "$ref": "../datatypes/PairOfFloats.json"
+                }
+            ],
             "description": "x,y position of the beam on the detector in pixels",
             "title": "Beam Position"
         },
         "beamSize": {
-            "maxItems": 2,
-            "minItems": 2,
-            "items": {
-                "type": "number",
-                "exclusiveMinimum": 0
-            },
-            "type": "array",
+            "allOf": [
+                {
+                    "$ref": "../datatypes/PairOfPosFloats.json"
+                }
+            ],
             "description": "x,y size of the beam on the detector in mm",
             "title": "Beam Size"
         },

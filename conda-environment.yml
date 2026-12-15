@@ -3,16 +3,16 @@ name: mxlims
 channels:
   - conda-forge
 dependencies:
-  - python=3.10,<3.12
+  - python>=3.11,<3.13
   - pip
-  - poetry ==2.2.1
+#  - poetry ==2.5.1
   - pip:
       - ruff
       - yamllint
       - packaging
       - json-schema-for-humans
-      - jsonschema>=4.18.0
-      - ruamel.yaml==0.17.21
-      - pydantic==2.8.2
-      - datamodel-code-generator>=0.76.1
+      - jsonschema>=4.17.0,<5.0.0
+      - ruamel.yaml>=0.17.21,<0.18.0
+      - pydantic>=2.14,<3.0.0
+      - datamodel-code-generator==0.111.0
       - --editable /home/rhfogh/pycharm/mxlims_data_model

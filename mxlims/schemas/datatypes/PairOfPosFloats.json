@@ -1,0 +1,13 @@
+{
+    "$id": "https://mxlims.org/schemas/datatypes/PairOfPosFloats.json",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "description": "A list of exactly two positive floats",
+    "title": "PairOfPosFloats",
+    "type": "array",
+    "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+    },
+    "minItems": 2,
+    "maxItems": 2
+}

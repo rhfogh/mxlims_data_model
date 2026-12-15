@@ -6,28 +6,21 @@
     "type": "object",
     "properties": {
         "eigenvalues": {
+            "allOf": [
+                {
+                    "$ref": "../datatypes/ThreeVector.json"
+                }
+            ],
             "description": "Eigenvalues of tensor",
-            "maxItems": 3,
-            "minItems": 3,
-            "items": {
-                "type": "number"
-            },
-            "title": "Eigenvalues",
-            "type": "array"
+            "title": "Eigenvalues"
         },
         "eigenvectors": {
             "description": "Eigenvectors (3D unit vectors) of tensor, in same order as eigenvalues",
             "maxItems": 3,
             "minItems": 3,
             "items": {
-                "items": {
-                    "type": "number"
-                },
-                "maxItems": 3,
-                "minItems": 3,
-                "type": "array"
+                "$ref": "../datatypes/ThreeVector.json"
             },
-            "title": "Eigenvectors",
             "type": "array"
         }
     },

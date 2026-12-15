@@ -208,15 +208,6 @@ class Pucks(RootModel[dict[str, Puck]]):
     )
 
 
-class VolumeScans(RootModel[dict[str, VolumeScan]]):
-    root: dict[str, VolumeScan] = Field(
-        ...,
-        description="idString:object dictionary of VolumeScans.",
-        min_length=1,
-        title="VolumeScans",
-    )
-
-
 class WellDrops(RootModel[dict[str, WellDrop]]):
     root: dict[str, WellDrop] = Field(
         ...,
@@ -267,15 +258,6 @@ class Plates(RootModel[dict[str, Plate]]):
     )
 
 
-class ReflectionSets(RootModel[dict[str, ReflectionSet]]):
-    root: dict[str, ReflectionSet] = Field(
-        ...,
-        description="idString:object dictionary of ReflectionSets.",
-        min_length=1,
-        title="ReflectionSets",
-    )
-
-
 class Shipments(RootModel[dict[str, Shipment]]):
     root: dict[str, Shipment] = Field(
         ...,
@@ -285,12 +267,30 @@ class Shipments(RootModel[dict[str, Shipment]]):
     )
 
 
+class VolumeScans(RootModel[dict[str, VolumeScan]]):
+    root: dict[str, VolumeScan] = Field(
+        ...,
+        description="idString:object dictionary of VolumeScans.",
+        min_length=1,
+        title="VolumeScans",
+    )
+
+
 class DropRegions(RootModel[dict[str, DropRegion]]):
     root: dict[str, DropRegion] = Field(
         ...,
         description="idString:object dictionary of DropRegions.",
         min_length=1,
         title="DropRegions",
+    )
+
+
+class ReflectionSets(RootModel[dict[str, ReflectionSet]]):
+    root: dict[str, ReflectionSet] = Field(
+        ...,
+        description="idString:object dictionary of ReflectionSets.",
+        min_length=1,
+        title="ReflectionSets",
     )
 
 

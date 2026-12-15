@@ -322,6 +322,8 @@
     <a href="#meshRange" onclick="anchorLink('meshRange')">meshRange</a></div><h4>Mesh Range</h4><span class="badge badge-dark value-type">Type: array of number</span><br/>
 <span class="description"><p>Mesh scan range (horizontal, vertical) in mm</p>
 </span>
+
+    
         
 
         
@@ -520,6 +522,8 @@
     <a href="#beamPosition" onclick="anchorLink('beamPosition')">beamPosition</a></div><h4>Beam Position</h4><span class="badge badge-dark value-type">Type: array of number</span><br/>
 <span class="description"><p>x,y position of the beam on the detector in pixels</p>
 </span>
+
+    
         
 
         
@@ -582,14 +586,16 @@
     <a href="#beamSize" onclick="anchorLink('beamSize')">beamSize</a></div><h4>Beam Size</h4><span class="badge badge-dark value-type">Type: array of number</span><br/>
 <span class="description"><p>x,y size of the beam on the detector in mm</p>
 </span>
+
+    
         
 
         
         
 
-        <p><span class="badge badge-light restriction min-items-restriction" id="beamSize_minItems">Must contain a minimum of <code>2</code> items</span></p><p><span class="badge badge-light restriction max-items-restriction" id="beamSize_maxItems">Must contain a maximum of <code>2</code> items</span></p> <span class="badge badge-info no-additional">No Additional Items</span><h4>Each item of this array must be:</h4>
+        <p><span class="badge badge-light restriction min-items-restriction" id="meshRange_minItems">Must contain a minimum of <code>2</code> items</span></p><p><span class="badge badge-light restriction max-items-restriction" id="meshRange_maxItems">Must contain a maximum of <code>2</code> items</span></p> <span class="badge badge-info no-additional">No Additional Items</span><h4>Each item of this array must be:</h4>
     <div class="card">
-        <div class="card-body items-definition" id="beamSize_items">
+        <div class="card-body items-definition" id="meshRange_items">
             
 
     <div class="breadcrumbs">root
@@ -599,19 +605,19 @@
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#beamSize" onclick="anchorLink('beamSize')">beamSize</a>
+    <a href="#meshRange" onclick="anchorLink('meshRange')">meshRange</a>
         <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
             <path
                 fill-rule="evenodd"
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#beamSize_items" onclick="anchorLink('beamSize_items')">beamSize items</a></div><span class="badge badge-dark value-type">Type: number</span><br/>
+    <a href="#meshRange_items" onclick="anchorLink('meshRange_items')">meshRange items</a></div><span class="badge badge-dark value-type">Type: number</span><br/>
 
         
 
         
-        <p><span class="badge badge-light restriction numeric-restriction" id="beamSize_items_number">Value must be strictly greater than <code>0</code></span></p>
+        <p><span class="badge badge-light restriction numeric-restriction" id="meshRange_items_number">Value must be strictly greater than <code>0</code></span></p>
 
         
         </div>

@@ -6,6 +6,8 @@ from __future__ import annotations
 from mxlims.impl.MxlimsBase import BaseModel
 from pydantic import ConfigDict, Field
 
+from .ThreeVector import ThreeVector
+
 
 class Tensor(BaseModel):
     """
@@ -15,17 +17,12 @@ class Tensor(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    eigenvalues: list[float] = Field(
-        ...,
-        description="Eigenvalues of tensor",
-        max_length=3,
-        min_length=3,
-        title="Eigenvalues",
+    eigenvalues: ThreeVector = Field(
+        ..., description="Eigenvalues of tensor", title="Eigenvalues"
     )
-    eigenvectors: list[list[float]] = Field(
+    eigenvectors: list[ThreeVector] = Field(
         ...,
         description="Eigenvectors (3D unit vectors) of tensor, in same order as eigenvalues",
         max_length=3,
         min_length=3,
-        title="Eigenvectors",
     )

@@ -1,0 +1,12 @@
+{
+    "$id": "https://mxlims.org/schemas/datatypes/PairOfFloats.json",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "description": "A list of exactly two floats",
+    "title": "PairOfFloats",
+    "type": "array",
+    "items": {
+        "type": "number"
+    },
+    "minItems": 2,
+    "maxItems": 2
+}

@@ -7,6 +7,7 @@ from mxlims.impl.MxlimsBase import BaseModel
 from pydantic import Field
 
 from ..datatypes.PointCloud import PointCloud
+from ..datatypes.ThreeVector import ThreeVector
 
 
 class VolumeScanData(BaseModel):
@@ -33,12 +34,10 @@ class VolumeScanData(BaseModel):
         description="Volume to search (input), including motor positions to use",
         title="Search Volume",
     )
-    bounding_box_size: list[float] | None = Field(
+    bounding_box_size: ThreeVector | None = Field(
         None,
         alias="boundingBoxSize",
         description="The size of the bounding box to scan in microscope coordinate system (horizontal, vertical, beam). The bounding box is centred on the intersection between the omega axis and the beam.",
-        max_length=3,
-        min_length=3,
         title="Bounding Box Size",
     )
     bounding_box_shape: str | None = Field(

@@ -1,0 +1,12 @@
+{
+    "$id": "https://mxlims.org/schemas/datatypes/PairOfInt.json",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "description": "A list of exactly two integers",
+    "title": "PairOfInt",
+    "type": "array",
+    "items": {
+        "type": "integer"
+    },
+    "minItems": 2,
+    "maxItems": 2
+}

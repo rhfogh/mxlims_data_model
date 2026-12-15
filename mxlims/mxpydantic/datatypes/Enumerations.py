@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from pydantic import RootModel
@@ -13,7 +13,7 @@ class Model(RootModel[Any]):
     root: Any
 
 
-class ImageLightType(Enum):
+class ImageLightType(StrEnum):
     """
     Type of light used e.g. for capturing an image
     """
@@ -23,7 +23,7 @@ class ImageLightType(Enum):
     OTHER = "other"
 
 
-class ImageMimeType(Enum):
+class ImageMimeType(StrEnum):
     """
     Mimetype of an image
     """
@@ -32,7 +32,7 @@ class ImageMimeType(Enum):
     IMAGE_JPEG = "image/jpeg"
 
 
-class ImageRegionUnit(Enum):
+class ImageRegionUnit(StrEnum):
     """
     Allowed units for image region images
     """
@@ -42,7 +42,7 @@ class ImageRegionUnit(Enum):
     PIXEL = "pixel"
 
 
-class JobInputRole(Enum):
+class JobInputRole(StrEnum):
     """
     Job input role, for the Database implementation JobInputLink table
     """
@@ -52,7 +52,7 @@ class JobInputRole(Enum):
     TEMPLATE_DATA = "templateData"
 
 
-class JobStatus(Enum):
+class JobStatus(StrEnum):
     """
     Job status enumeration
     """
@@ -65,7 +65,7 @@ class JobStatus(Enum):
     ABORTED = "Aborted"
 
 
-class PlateRegionUnit(Enum):
+class PlateRegionUnit(StrEnum):
     """
     Allowed units for plate region images
     """
@@ -74,7 +74,7 @@ class PlateRegionUnit(Enum):
     MICRON = "micron"
 
 
-class PdbxSignalType(Enum):
+class PdbxSignalType(StrEnum):
     """
     Observability criterion. Matches mmCIF item reflns.pdbx_signal_type
 
@@ -85,7 +85,7 @@ class PdbxSignalType(Enum):
     LOCAL_W_CC_HALF = "local wCC_half"
 
 
-class ReflectionBinningMode(Enum):
+class ReflectionBinningMode(StrEnum):
     """
     Reflection binning mode for binning reflection statistics
     """
@@ -96,7 +96,7 @@ class ReflectionBinningMode(Enum):
     DSTAR2_EQUIDISTANT = "dstar2Equidistant"
 
 
-class ReflectionFileType(Enum):
+class ReflectionFileType(StrEnum):
     """
     Name for file type, used in ReflectionSet class
     """
@@ -108,7 +108,7 @@ class ReflectionFileType(Enum):
     XDS_XDS_ASCII_HKL__SCALED_AND_UNMERGED__HTTPS___XDS_MR_MPG_DE_HTML_DOC_XDS_FILES_HTML_XDS_ASCII_HKL_ = "XDS XDS_ASCII.HKL; scaled and unmerged (https://xds.mr.mpg.de/html_doc/xds_files.html#XDS_ASCII.HKL)"
 
 
-class SampleComponentRole(Enum):
+class SampleComponentRole(StrEnum):
     """
     Role for SampleComponent. For crystallographic screening, 'target' is the macromolecule and 'ligand' is screened compound
     """
@@ -122,7 +122,7 @@ class SampleComponentRole(Enum):
     OTHER = "other"
 
 
-class SpaceGroupName(Enum):
+class SpaceGroupName(StrEnum):
     """
     Space group names for all space groups, including synonyms and non-standard settings
     """
@@ -791,7 +791,7 @@ class SpaceGroupName(Enum):
     I_A__3_D = "I a -3 d"
 
 
-class SpaceGroupNameChiral(Enum):
+class SpaceGroupNameChiral(StrEnum):
     """
     Canonic space group names for chiral space groups
     """
@@ -863,7 +863,7 @@ class SpaceGroupNameChiral(Enum):
     I4132 = "I4132"
 
 
-class TrackingDeviceType(Enum):
+class TrackingDeviceType(StrEnum):
     """
     Type of tracking device for tracking samples, Dewars, etc.
     """

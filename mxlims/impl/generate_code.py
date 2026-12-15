@@ -24,6 +24,8 @@ __author__ = "Rasmus H Fogh"
 
 import json
 import os
+import re
+import textwrap
 from pathlib import Path
 from ruamel.yaml import YAML
 import subprocess
@@ -99,7 +101,7 @@ def generate_mxlims(dirname: str | None = None) -> None :
         "--use-union-operator",
         "--use-standard-collections",
         "--target-python-version",
-        "3.10",
+        "3.12",
         "--snake-case-field",
         "--output-datetime-class",
         "AwareDatetime",
@@ -147,12 +149,66 @@ def generate_mxlims(dirname: str | None = None) -> None :
     # Generate MXLIMS Message classes
     generate_message_classes(mxlims_dir)
 
+    # HACK - replace RootModel classes for array datatypes (ThreeVector etc.)
+    # by Annotated type aliases
+    convert_array_datatypes(mxlims_dir)
+
     # Post-process pydantic classes - first st up to replace AnyUrl by HttpUrl
     for fpath in pydantic_dir.rglob("*.py"):
         post_process_pydantic_file(fpath)
 
     # Regenerate field name mappings
     generate_fields(mxlims_dir)
+
+def convert_array_datatypes(mxlims_dir: Path) -> None:
+    """Rewrite generated RootModel classes for array-type datatypes as type aliases
+
+    HACK. datamodel-codegen generates e.g. ThreeVector as a RootModel subclass,
+    whose values must be accessed through .root. This rewrites it as
+    ThreeVector = Annotated[list[float], Field(max_length=3, min_length=3, ...)]
+    so that field values are plain lists, with the length limits kept.
+    Only files whose JSON schema has top-level type 'array' are changed.
+
+    :param mxlims_dir: path to mxlims working directory
+    :return:
+    """
+    schema_dir = mxlims_dir / "mxlims" / "schemas" / "datatypes"
+    pydantic_dir = mxlims_dir / "mxlims" / "mxpydantic" / "datatypes"
+    for schema_file in sorted(schema_dir.glob("*.json")):
+        if json.loads(schema_file.read_text(encoding="utf-8")).get("type") != "array":
+            continue
+        name = schema_file.stem
+        fpath = pydantic_dir / f"{name}.py"
+        text = fpath.read_text(encoding="utf-8")
+        match = re.search(
+            rf"class {name}\(RootModel\[(?P<typ>.+)\]\):\n"
+            r'(?:    """\n(?P<doc>.*?)    """\n)?\n?'
+            r"    root: .+? = Field\(\n        \.\.\.,\n(?P<args>.*?)    \)\n",
+            text,
+            re.DOTALL,
+        )
+        if match is None:
+            raise ValueError(
+                f"Unexpected generated code for array datatype {name} in {fpath}"
+            )
+        print(f"WARNING - HACK. Converting RootModel {name} to type alias")
+        alias = (
+            f"{name} = Annotated[\n"
+            f"    {match.group('typ')},\n"
+            f"    Field(\n{match.group('args')}    ),\n"
+            f"]\n"
+        )
+        if match.group("doc"):
+            doc = textwrap.dedent(match.group("doc")).strip()
+            alias += f'"""{doc}"""\n'
+        text = text[: match.start()] + alias + text[match.end():]
+        text = re.sub(r", RootModel\b|\bRootModel, ", "", text)
+        text = text.replace(
+            "from pydantic import",
+            "from typing import Annotated\n\nfrom pydantic import",
+            1,
+        )
+        fpath.write_text(text, encoding="utf-8")
 
 def post_process_pydantic_file(fpath: Path):
         text = open(fpath).read()

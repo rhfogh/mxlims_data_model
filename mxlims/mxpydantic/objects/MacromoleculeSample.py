@@ -44,9 +44,9 @@ class MacromoleculeSample(Sample, MacromoleculeSampleData):
     @jobs.setter
     def jobs(self, values: list[Union[MxExperiment, MxProcessing, VolumeScan]]):
         """setter for MacromoleculeSample.jobs list"""
-        from .MxExperiment import MxExperiment
         from .MxProcessing import MxProcessing
         from .VolumeScan import VolumeScan
+        from .MxExperiment import MxExperiment
 
         for obj in values:
             if not isinstance(obj, Union[MxExperiment, MxProcessing, VolumeScan]):
@@ -61,8 +61,8 @@ class MacromoleculeSample(Sample, MacromoleculeSampleData):
     @logistical_samples.setter
     def logistical_samples(self, values: list[Union[Crystal, DropRegion, Pin, PinPosition, PlateWell, WellDrop]]):
         """setter for MacromoleculeSample.logistical_samples list"""
-        from .Crystal import Crystal
         from .DropRegion import DropRegion
+        from .Crystal import Crystal
         from .Pin import Pin
         from .PinPosition import PinPosition
         from .PlateWell import PlateWell

@@ -23,14 +23,8 @@
         "coordinates": {
             "description": "Points of point cloud in coordinates of centring motor vectors, relative to the values given in the popsition",
             "items": {
-                "items": {
-                    "type": "number"
-                },
-                "maxItems": 3,
-                "minItems": 3,
-                "type": "array"
+                "$ref": "../datatypes/ThreeVector.json"
             },
-            "title": "Coordinates",
             "type": "array"
         },
         "grouping": {

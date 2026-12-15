@@ -100,8 +100,8 @@ class CollectionSweep(Dataset, CollectionSweepData):
     @template_for.setter
     def template_for(self, values: list[Union[MxExperiment, VolumeScan]]):
         """setter for CollectionSweep.template_for list"""
-        from .MxExperiment import MxExperiment
         from .VolumeScan import VolumeScan
+        from .MxExperiment import MxExperiment
 
         for obj in values:
             if not isinstance(obj, Union[MxExperiment, VolumeScan]):

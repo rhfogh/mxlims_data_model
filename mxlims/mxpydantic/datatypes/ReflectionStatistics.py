@@ -13,6 +13,8 @@ from pydantic import (
     confloat,
 )
 
+from .PairOfFloats import PairOfFloats
+
 
 class ReflectionStatistics(BaseModel):
     """
@@ -22,12 +24,10 @@ class ReflectionStatistics(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    resolution_limits: list[float] = Field(
+    resolution_limits: PairOfFloats = Field(
         ...,
         alias="resolutionLimits",
         description="lower, higher resolution limit of shell, matches mmCIF items reflns_shell.d_res_low (https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns_shell.d_res_low.html) and reflns_shell.d_res_high (https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns_shell.d_res_high.html)",
-        max_length=2,
-        min_length=2,
         title="Resolution Limits",
     )
     number_observations: PositiveInt | None = Field(

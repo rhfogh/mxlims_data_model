@@ -87,9 +87,9 @@ class Pin(LogisticalSample, PinData):
     @jobs.setter
     def jobs(self, values: list[Union[MxExperiment, MxProcessing, VolumeScan]]):
         """setter for Pin.jobs list"""
-        from .MxExperiment import MxExperiment
         from .MxProcessing import MxProcessing
         from .VolumeScan import VolumeScan
+        from .MxExperiment import MxExperiment
 
         for obj in values:
             if not isinstance(obj, Union[MxExperiment, MxProcessing, VolumeScan]):

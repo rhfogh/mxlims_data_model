@@ -76,32 +76,29 @@
             "title": "Number Reflections Unique"
         },
         "hIndexRange": {
-            "maxItems": 2,
-            "minItems": 2,
-            "items": {
-                "type": "integer"
-            },
-            "type": "array",
+            "allOf": [
+                {
+                    "$ref": "../datatypes/PairOfInt.json"
+                }
+            ],
             "description": "low and high limit on Miller index h, matches mmCIF item reflns.limit_h_min (https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns.limit_h_min.html) and reflns.limit_h_max (https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns.limit_h_max.html)",
             "title": "H Index Range"
         },
         "kIndexRange": {
-            "maxItems": 2,
-            "minItems": 2,
-            "items": {
-                "type": "integer"
-            },
-            "type": "array",
+            "allOf": [
+                {
+                    "$ref": "../datatypes/PairOfInt.json"
+                }
+            ],
             "description": "low and high limit on Miller index k, matches mmCIF item reflns.limit_k_min (https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns.limit_k_min.html) and reflns.limit_k_max (https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns.limit_k_max.html)",
             "title": "K Index Range"
         },
         "lIndexRange": {
-            "maxItems": 2,
-            "minItems": 2,
-            "items": {
-                "type": "integer"
-            },
-            "type": "array",
+            "allOf": [
+                {
+                    "$ref": "../datatypes/PairOfInt.json"
+                }
+            ],
             "description": "low and high limit on Miller index l, matches mmCIF item reflns.limit_l_min (https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns.limit_l_min.html) and reflns.limit_l_max (https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns.limit_l_max.html)",
             "title": "L Index Range"
         },
@@ -131,7 +128,6 @@
             "items": {
                 "$ref": "../datatypes/ReflectionStatistics.json"
             },
-            "title": "Reflection Statistics Shells",
             "type": "array"
         },
         "signalType": {
@@ -185,29 +181,15 @@
         "resolutionRingsDetected": {
             "description": "Resolution rings detected as originating from ice, powder diffraction etc.; given as a pair of floats (A) with decreasing value, i.e. low- and high-resolution limits",
             "items": {
-                "maxItems": 2,
-                "minItems": 2,
-                "items": {
-                    "type": "number",
-                    "exclusiveMinimum": 0
-                },
-                "type": "array"
+                "$ref": "../datatypes/PairOfPosFloats.json"
             },
-            "title": "Resolution Rings Detected",
             "type": "array"
         },
         "resolutionRingsExcluded": {
             "description": "Resolution rings excluded from calculation; given as a pair of floats (A) with decreasing value, i.e. low- and high-resolution limits)",
             "items": {
-                "maxItems": 2,
-                "minItems": 2,
-                "items": {
-                    "type": "number",
-                    "exclusiveMinimum": 0
-                },
-                "type": "array"
+                "$ref": "../datatypes/PairOfPosFloats.json"
             },
-            "title": "Resolution Rings Excluded",
             "type": "array"
         },
         "fileType": {

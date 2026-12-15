@@ -7,13 +7,12 @@
     "properties": {
         "resolutionLimits": {
             "description": "lower, higher resolution limit of shell, matches mmCIF items reflns_shell.d_res_low (https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns_shell.d_res_low.html) and reflns_shell.d_res_high (https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns_shell.d_res_high.html)",
-            "maxItems": 2,
-            "minItems": 2,
-            "items": {
-                "type": "number"
-            },
-            "title": "Resolution Limits",
-            "type": "array"
+            "allOf": [
+                {
+                    "$ref": "../datatypes/PairOfFloats.json"
+                }
+            ],
+            "title": "Resolution Limits"
         },
         "numberObservations": {
             "exclusiveMinimum": 0,

@@ -6,6 +6,8 @@ from __future__ import annotations
 from mxlims.impl.MxlimsBase import BaseModel
 from pydantic import Field, NonNegativeInt, PositiveFloat, confloat
 
+from .ThreeVector import ThreeVector
+
 
 class PointCloud(BaseModel):
     """
@@ -22,10 +24,9 @@ class PointCloud(BaseModel):
         description="Quality score for pointcloud and its position, according to locally selected algorithm",
         title="Score",
     )
-    coordinates: list[list[float]] | None = Field(
+    coordinates: list[ThreeVector] | None = Field(
         None,
         description="Points of point cloud in coordinates of centring motor vectors, relative to the values given in the popsition",
-        title="Coordinates",
     )
     grouping: list[int] | None = Field(
         None,

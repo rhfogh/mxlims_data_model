@@ -33,12 +33,11 @@
             "title": "Search Volume"
         },
         "boundingBoxSize": {
-            "items": {
-                "type": "number"
-            },
-            "maxItems": 3,
-            "minItems": 3,
-            "type": "array",
+            "allOf": [
+                {
+                    "$ref": "../datatypes/ThreeVector.json"
+                }
+            ],
             "description": "The size of the bounding box to scan in microscope coordinate system (horizontal, vertical, beam). The bounding box is centred on the intersection between the omega axis and the beam.",
             "title": "Bounding Box Size"
         },

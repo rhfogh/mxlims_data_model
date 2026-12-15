@@ -25,7 +25,7 @@ CollectionSweep:
       basetypename: Job
       cardinality: multiple
       linkname: input_for
-      reverselink: &id046
+      reverselink: &id049
         basetypename: Dataset
         cardinality: multiple
         link_id_name: input_data_ids
@@ -103,7 +103,7 @@ CollectionSweep:
       basetypename: Job
       cardinality: multiple
       linkname: template_for
-      reverselink: &id071
+      reverselink: &id048
         basetypename: Dataset
         cardinality: multiple
         link_id_name: template_data_ids
@@ -115,8 +115,8 @@ CollectionSweep:
         typenames:
           - CollectionSweep
       typenames:
-        - MxExperiment
         - VolumeScan
+        - MxExperiment
   noExtraProperties: true
 Crystal:
   classname: Crystal
@@ -166,9 +166,9 @@ Crystal:
           linkname: jobs
           reverselink: *id009
           typenames:
-            - MxExperiment
             - MxProcessing
             - VolumeScan
+            - MxExperiment
         reversename: jobs
         typenames:
           - Crystal
@@ -178,9 +178,9 @@ Crystal:
           - WellDrop
           - DropRegion
       typenames:
-        - MxExperiment
         - MxProcessing
         - VolumeScan
+        - MxExperiment
     sample:
       basetypename: Sample
       cardinality: single
@@ -204,8 +204,8 @@ Crystal:
           typenames:
             - MacromoleculeSample
         typenames:
-          - Crystal
           - DropRegion
+          - Crystal
           - Pin
           - PinPosition
           - PlateWell
@@ -327,31 +327,21 @@ Dewar:
   classname: Dewar
   corename: LogisticalSample
   links:
-    container:
+    container: &id018
       basetypename: LogisticalSample
       cardinality: single
       link_id_name: container_id
       link_ref_name: containerRef
       linkname: container
       read_only: false
-      reverselink: &id018
+      reverselink: &id057
         basetypename: LogisticalSample
         cardinality: multiple
         linkname: contents
-        reverselink: &id054
-          basetypename: LogisticalSample
-          cardinality: single
-          link_id_name: container_id
-          link_ref_name: containerRef
-          linkname: container
-          read_only: false
-          reverselink: *id018
-          reversename: contents
-          typenames:
-            - Shipment
+        reverselink: *id018
         typenames:
-          - Dewar
           - Plate
+          - Dewar
       reversename: contents
       typenames:
         - Shipment
@@ -359,7 +349,7 @@ Dewar:
       basetypename: LogisticalSample
       cardinality: multiple
       linkname: contents
-      reverselink: &id058
+      reverselink: &id061
         basetypename: LogisticalSample
         cardinality: single
         link_id_name: container_id
@@ -440,7 +430,7 @@ Job:
       link_ref_name: sampleRef
       linkname: sample
       read_only: false
-      reverselink: &id064
+      reverselink: &id067
         basetypename: Job
         cardinality: multiple
         linkname: jobs
@@ -501,7 +491,7 @@ LogisticalSample:
       link_ref_name: sampleRef
       linkname: sample
       read_only: false
-      reverselink: &id065
+      reverselink: &id068
         basetypename: LogisticalSample
         cardinality: multiple
         linkname: logistical_samples
@@ -541,7 +531,7 @@ MacromoleculeSample:
       basetypename: Job
       cardinality: multiple
       linkname: jobs
-      reverselink: &id069
+      reverselink: &id045
         basetypename: Sample
         cardinality: single
         link_id_name: sample_id
@@ -553,9 +543,9 @@ MacromoleculeSample:
         typenames:
           - MacromoleculeSample
       typenames:
-        - MxExperiment
         - MxProcessing
         - VolumeScan
+        - MxExperiment
     logistical_samples: *id010
     medium: &id038
       basetypename: Sample
@@ -597,7 +587,7 @@ MultiPin:
         basetypename: LogisticalSample
         cardinality: multiple
         linkname: contents
-        reverselink: &id052
+        reverselink: &id055
           basetypename: LogisticalSample
           cardinality: single
           link_id_name: container_id
@@ -618,7 +608,7 @@ MultiPin:
       basetypename: LogisticalSample
       cardinality: multiple
       linkname: contents
-      reverselink: &id053
+      reverselink: &id056
         basetypename: LogisticalSample
         cardinality: single
         link_id_name: container_id
@@ -641,6 +631,54 @@ MxExperiment:
       cardinality: null
       link_id_name: input_data_ids
       linkname: input_data
+    logistical_sample: *id009
+    reference_data: &id043
+      basetypename: Dataset
+      cardinality: multiple
+      link_id_name: reference_data_ids
+      link_ref_name: referenceDataRefs
+      linkname: reference_data
+      read_only: false
+      reverselink: &id050
+        basetypename: Job
+        cardinality: multiple
+        linkname: reference_for
+        reverselink: *id043
+        typenames:
+          - MxProcessing
+          - MxExperiment
+      reversename: reference_for
+      typenames:
+        - ReflectionSet
+    results: *id044
+    sample: *id045
+    started_from: &id046
+      basetypename: Job
+      cardinality: single
+      link_id_name: started_from_id
+      link_ref_name: startedFromRef
+      linkname: started_from
+      read_only: true
+      reverselink: &id047
+        basetypename: Job
+        cardinality: multiple
+        linkname: subjobs
+        read_only: true
+        reverselink: *id046
+        typenames:
+          - VolumeScan
+          - MxExperiment
+      reversename: subjobs
+      typenames:
+        - MxExperiment
+    subjobs: *id047
+    template_data: *id048
+  noExtraProperties: true
+MxProcessing:
+  classname: MxProcessing
+  corename: Job
+  links:
+    input_data: *id049
     logistical_sample:
       basetypename: LogisticalSample
       cardinality: single
@@ -664,116 +702,23 @@ MxExperiment:
       link_ref_name: referenceDataRefs
       linkname: reference_data
       read_only: false
-      reverselink: &id043
-        basetypename: Job
-        cardinality: multiple
-        linkname: reference_for
-        reverselink: &id047
-          basetypename: Dataset
-          cardinality: multiple
-          link_id_name: reference_data_ids
-          link_ref_name: referenceDataRefs
-          linkname: reference_data
-          read_only: false
-          reverselink: *id043
-          reversename: reference_for
-          typenames:
-            - ReflectionSet
-        typenames:
-          - MxExperiment
-          - MxProcessing
+      reverselink: *id050
       reversename: reference_for
       typenames:
         - ReflectionSet
-    results: *id044
-    sample:
-      basetypename: Sample
-      cardinality: single
-      link_id_name: sample_id
-      link_ref_name: sampleRef
-      linkname: sample
-      read_only: false
-      reverselink: *id037
-      reversename: jobs
-      typenames:
-        - MacromoleculeSample
-    started_from:
-      basetypename: Job
-      cardinality: single
-      link_id_name: started_from_id
-      link_ref_name: startedFromRef
-      linkname: started_from
-      read_only: true
-      reverselink: &id045
-        basetypename: Job
-        cardinality: multiple
-        linkname: subjobs
-        read_only: true
-        reverselink: &id070
-          basetypename: Job
-          cardinality: single
-          link_id_name: started_from_id
-          link_ref_name: startedFromRef
-          linkname: started_from
-          read_only: true
-          reverselink: *id045
-          reversename: subjobs
-          typenames:
-            - MxExperiment
-        typenames:
-          - MxExperiment
-          - VolumeScan
-      reversename: subjobs
-      typenames:
-        - MxExperiment
-    subjobs: *id045
-    template_data:
-      basetypename: Dataset
-      cardinality: multiple
-      link_id_name: template_data_ids
-      link_ref_name: templateDataRefs
-      linkname: template_data
-      read_only: false
-      reverselink: *id006
-      reversename: template_for
-      typenames:
-        - CollectionSweep
-  noExtraProperties: true
-MxProcessing:
-  classname: MxProcessing
-  corename: Job
-  links:
-    input_data: *id046
-    logistical_sample:
-      basetypename: LogisticalSample
-      cardinality: single
-      link_id_name: logistical_sample_id
-      link_ref_name: logisticalSampleRef
-      linkname: logistical_sample
-      read_only: false
-      reverselink: *id022
-      reversename: jobs
-      typenames:
-        - Crystal
-        - Pin
-        - PinPosition
-        - PlateWell
-        - WellDrop
-        - DropRegion
-    reference_data: *id047
-    results: &id048
+    results: &id051
       basetypename: Dataset
       cardinality: multiple
       linkname: results
       read_only: true
-      reverselink: &id061
+      reverselink: &id064
         basetypename: Job
         cardinality: single
         link_id_name: source_id
         link_ref_name: sourceRef
         linkname: source
         read_only: true
-        reverselink: *id048
+        reverselink: *id051
         reversename: results
         typenames:
           - MxProcessing
@@ -790,37 +735,37 @@ MxProcessing:
       reversename: jobs
       typenames:
         - MacromoleculeSample
-    started_from: &id049
+    started_from: &id052
       basetypename: Job
       cardinality: single
       link_id_name: started_from_id
       link_ref_name: startedFromRef
       linkname: started_from
       read_only: true
-      reverselink: &id050
+      reverselink: &id053
         basetypename: Job
         cardinality: multiple
         linkname: subjobs
         read_only: true
-        reverselink: *id049
+        reverselink: *id052
         typenames:
           - MxProcessing
       reversename: subjobs
       typenames:
         - MxProcessing
-    subjobs: *id050
-    template_data: &id051
+    subjobs: *id053
+    template_data: &id054
       basetypename: Dataset
       cardinality: multiple
       link_id_name: template_data_ids
       link_ref_name: templateDataRefs
       linkname: template_data
       read_only: false
-      reverselink: &id062
+      reverselink: &id065
         basetypename: Job
         cardinality: multiple
         linkname: template_for
-        reverselink: *id051
+        reverselink: *id054
         typenames:
           - MxProcessing
       reversename: template_for
@@ -831,7 +776,7 @@ Pin:
   classname: Pin
   corename: LogisticalSample
   links:
-    container: *id052
+    container: *id055
     contents:
       basetypename: LogisticalSample
       cardinality: multiple
@@ -853,9 +798,9 @@ Pin:
       linkname: jobs
       reverselink: *id009
       typenames:
-        - MxExperiment
         - MxProcessing
         - VolumeScan
+        - MxExperiment
     sample:
       basetypename: Sample
       cardinality: single
@@ -872,7 +817,7 @@ PinPosition:
   classname: PinPosition
   corename: LogisticalSample
   links:
-    container: *id053
+    container: *id056
     contents:
       basetypename: LogisticalSample
       cardinality: multiple
@@ -894,9 +839,9 @@ PinPosition:
       linkname: jobs
       reverselink: *id009
       typenames:
-        - MxExperiment
         - MxProcessing
         - VolumeScan
+        - MxExperiment
     sample:
       basetypename: Sample
       cardinality: single
@@ -913,19 +858,29 @@ Plate:
   classname: Plate
   corename: LogisticalSample
   links:
-    container: *id054
-    contents: &id055
+    container:
+      basetypename: LogisticalSample
+      cardinality: single
+      link_id_name: container_id
+      link_ref_name: containerRef
+      linkname: container
+      read_only: false
+      reverselink: *id057
+      reversename: contents
+      typenames:
+        - Shipment
+    contents: &id058
       basetypename: LogisticalSample
       cardinality: multiple
       linkname: contents
-      reverselink: &id056
+      reverselink: &id059
         basetypename: LogisticalSample
         cardinality: single
         link_id_name: container_id
         link_ref_name: containerRef
         linkname: container
         read_only: false
-        reverselink: *id055
+        reverselink: *id058
         reversename: contents
         typenames:
           - Plate
@@ -936,8 +891,8 @@ PlateWell:
   classname: PlateWell
   corename: LogisticalSample
   links:
-    container: *id056
-    contents: &id057
+    container: *id059
+    contents: &id060
       basetypename: LogisticalSample
       cardinality: multiple
       linkname: contents
@@ -948,7 +903,7 @@ PlateWell:
         link_ref_name: containerRef
         linkname: container
         read_only: false
-        reverselink: *id057
+        reverselink: *id060
         reversename: contents
         typenames:
           - PlateWell
@@ -968,9 +923,9 @@ PlateWell:
       linkname: jobs
       reverselink: *id009
       typenames:
-        - MxExperiment
         - MxProcessing
         - VolumeScan
+        - MxExperiment
     sample:
       basetypename: Sample
       cardinality: single
@@ -987,90 +942,90 @@ Puck:
   classname: Puck
   corename: LogisticalSample
   links:
-    container: *id058
+    container: *id061
     contents: *id041
   noExtraProperties: true
 ReflectionSet:
   classname: ReflectionSet
   corename: Dataset
   links:
-    derived_datasets: &id059
+    derived_datasets: &id062
       basetypename: Dataset
       cardinality: multiple
       linkname: derived_datasets
       read_only: true
-      reverselink: &id060
+      reverselink: &id063
         basetypename: Dataset
         cardinality: single
         link_id_name: derived_from_id
         link_ref_name: derivedFromRef
         linkname: derived_from
         read_only: true
-        reverselink: *id059
+        reverselink: *id062
         reversename: derived_datasets
         typenames:
           - ReflectionSet
       typenames:
         - ReflectionSet
-    derived_from: *id060
+    derived_from: *id063
     input_for:
       basetypename: Dataset
       cardinality: null
       link_id_name: input_for_ids
       linkname: input_for
     logistical_sample: *id008
-    reference_for: *id043
-    source: *id061
-    template_for: *id062
+    reference_for: *id050
+    source: *id064
+    template_for: *id065
   noExtraProperties: true
 Sample:
   classname: Sample
   corename: Sample
   links:
-    child_samples: &id063
+    child_samples: &id066
       basetypename: Sample
       cardinality: multiple
       linkname: child_samples
-      reverselink: &id068
+      reverselink: &id071
         basetypename: Sample
         cardinality: single
         link_id_name: parent_sample_id
         link_ref_name: parentSampleRef
         linkname: parent_sample
         read_only: false
-        reverselink: *id063
+        reverselink: *id066
         reversename: child_samples
         typenames:
           - Sample
       typenames:
         - Sample
-    jobs: *id064
-    logistical_samples: *id065
-    medium: &id066
+    jobs: *id067
+    logistical_samples: *id068
+    medium: &id069
       basetypename: Sample
       cardinality: single
       link_id_name: medium_id
       link_ref_name: mediumRef
       linkname: medium
       read_only: false
-      reverselink: &id067
+      reverselink: &id070
         basetypename: Sample
         cardinality: multiple
         linkname: medium_samples
-        reverselink: *id066
+        reverselink: *id069
         typenames:
           - Sample
       reversename: medium_samples
       typenames:
         - Sample
-    medium_samples: *id067
-    parent_sample: *id068
+    medium_samples: *id070
+    parent_sample: *id071
   noExtraProperties: true
 Shipment:
   classname: Shipment
   corename: LogisticalSample
   links:
-    contents: *id018
+    contents: *id057
   noExtraProperties: true
 VolumeScan:
   classname: VolumeScan
@@ -1081,15 +1036,60 @@ VolumeScan:
       cardinality: null
       link_id_name: input_data_ids
       linkname: input_data
-    logistical_sample: *id009
+    logistical_sample:
+      basetypename: LogisticalSample
+      cardinality: single
+      link_id_name: logistical_sample_id
+      link_ref_name: logisticalSampleRef
+      linkname: logistical_sample
+      read_only: false
+      reverselink: *id022
+      reversename: jobs
+      typenames:
+        - Crystal
+        - Pin
+        - PinPosition
+        - PlateWell
+        - WellDrop
+        - DropRegion
     reference_data:
       basetypename: Job
       cardinality: null
       link_id_name: reference_data_ids
       linkname: reference_data
-    sample: *id069
-    started_from: *id070
-    template_data: *id071
+    sample:
+      basetypename: Sample
+      cardinality: single
+      link_id_name: sample_id
+      link_ref_name: sampleRef
+      linkname: sample
+      read_only: false
+      reverselink: *id037
+      reversename: jobs
+      typenames:
+        - MacromoleculeSample
+    started_from:
+      basetypename: Job
+      cardinality: single
+      link_id_name: started_from_id
+      link_ref_name: startedFromRef
+      linkname: started_from
+      read_only: true
+      reverselink: *id047
+      reversename: subjobs
+      typenames:
+        - MxExperiment
+    template_data:
+      basetypename: Dataset
+      cardinality: multiple
+      link_id_name: template_data_ids
+      link_ref_name: templateDataRefs
+      linkname: template_data
+      read_only: false
+      reverselink: *id006
+      reversename: template_for
+      typenames:
+        - CollectionSweep
   noExtraProperties: true
 WellDrop:
   classname: WellDrop
@@ -1111,8 +1111,8 @@ WellDrop:
       linkname: jobs
       reverselink: *id009
       typenames:
-        - MxExperiment
         - MxProcessing
         - VolumeScan
+        - MxExperiment
     sample: *id074
   noExtraProperties: true
