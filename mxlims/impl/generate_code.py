@@ -553,6 +553,16 @@ class {classname}(MxlimsObject, {classname}Data):
         if self.source_id is not None and self.derived_from_id is not None:
             raise ValueError("source and derivedFrom are mutually exclusive")
         return self
+
+    def __setattr__(self, name: str, value) -> None:
+        # Enforce that source_id and derived_from_id must remain mutually exclusive
+        if value is not None:
+            other = {
+                "source_id": "derived_from_id", "derived_from_id": "source_id"
+            }.get(name)
+            if other is not None and getattr(self, other) is not None:
+                raise ValueError("source and derivedFrom are mutually exclusive")
+        super().__setattr__(name, value)
 """
             )
 
