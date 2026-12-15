@@ -3,7 +3,10 @@
 
 from __future__ import annotations
 
-from pydantic import ConfigDict, Field
+from typing import Any
+
+from mxlims.impl.MxlimsImplementation import dewars_or_plates
+from pydantic import ConfigDict, Field, ValidationInfo, field_validator
 
 from ..objects.Macromolecule import Macromolecule
 from ..objects.MacromoleculeSample import MacromoleculeSample
@@ -38,3 +41,8 @@ class ShipmentMessage(MxlimsMessageStrict):
         description="idString:object dictionary of Macromolecule (reference sample) objects.",
         min_length=1,
     )
+
+    @field_validator("dewar", "plate", mode="after")
+    @classmethod
+    def dewars_or_plates_validator(cls, v: Any, info: ValidationInfo) -> Any:
+        return dewars_or_plates(v, info)

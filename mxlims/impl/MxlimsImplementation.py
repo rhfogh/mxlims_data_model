@@ -30,7 +30,7 @@ from typing import ClassVar, List, Optional, Sequence, TYPE_CHECKING
 
 from ruamel.yaml import YAML
 
-from pydantic import model_serializer, model_validator
+from pydantic import ValidationInfo, model_serializer, model_validator
 from .MxlimsBase import BaseModel, camel_to_snake, snake_to_camel
 
 if TYPE_CHECKING:
@@ -409,6 +409,18 @@ class BaseMessage(BaseModel):
         message_json = json.loads(message_str)
         to_export_json(message_json)
         message_file.write_text(json.dumps(message_json, indent=4))
+
+
+def dewars_or_plates(value: dict, info: ValidationInfo) -> dict:
+    """Pydantic field validator for ShipmentMessage fields 'dewar' and 'plate'
+
+    A ShipmentMessage may contain Dewars or Plates, but not both.
+    This mirrors the JSON schema constraint. It is attached to the generated
+    ShipmentMessage class by the '--validators' option in generate_code.py"""
+    other = "plate" if info.field_name == "dewar" else "dewar"
+    if value and info.data.get(other):
+        raise ValueError("A ShipmentMessage cannot contain both Dewars and Plates")
+    return value
 
 
 def to_export_json(message_dict: dict) -> None:

@@ -19,7 +19,7 @@
         "MacromoleculeSample",
         "Macromolecule"
     ],
-    "$comment": "The constraints inside 'then' are applied by JSON schema validation, but are ignored by the Pydantic code generator, which would otherwise create duplicate object classes. Object types that may never appear in a ShipmentMessage are set to false in 'then/properties'. To add a new kind of shipment, add an entry to 'then/anyOf': required object types in 'required', disallowed object types set to false in 'properties', and further constraints on the objects of a given type in 'properties' as for the 'Pin' constraint in PinShipment.",
+    "$comment": "The constraints inside 'then' are applied by JSON schema validation, but are ignored by the Pydantic code generator, which would otherwise create duplicate object classes. A ShipmentMessage may not contain both Dewars and Plates. Object types that may never appear in a ShipmentMessage are set to false in 'then/properties'. To add a new kind of shipment, add an entry to 'then/anyOf': required object types in 'required', disallowed object types set to false in 'properties', and further constraints on the objects of a given type in 'properties' as for the 'Pin' constraint in PinShipment.",
     "if": {
         "required": [
             "Shipment"
@@ -138,6 +138,12 @@
                     ]
                 }
             }
+        },
+        "not": {
+            "required": [
+                "Dewar",
+                "Plate"
+            ]
         },
         "anyOf": [
             {

@@ -115,6 +115,22 @@ def generate_mxlims(dirname: str | None = None) -> None :
         '{"BaseMessageData": "mxlims.impl.MxlimsImplementation.BaseMessage"}',
         "--field-extra-keys-without-x-prefix",
         "x-default_factory",
+        # Model-level constraints that the generator cannot derive from the schemas.
+        # Each function is in mxlims.impl.MxlimsImplementation
+        "--validators",
+        json.dumps(
+            {
+                "ShipmentMessage": {
+                    "validators": [
+                        {
+                            "fields": ["dewar", "plate"],
+                            "function": "mxlims.impl.MxlimsImplementation.dewars_or_plates",
+                            "mode": "after",
+                        }
+                    ]
+                }
+            }
+        ),
         # "--collapse-root-models-name-strategy",
         # "parent",
         # "--use-root-model-type-alias",
