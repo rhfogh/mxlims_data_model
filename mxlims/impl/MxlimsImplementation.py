@@ -384,13 +384,13 @@ class BaseMessage(BaseModel):
 
         """
         message_dict = json.loads(message_path.read_text())
-        to_import_json(message_dict, uuid_clash_mode=uuid_clash_mode)
+        # Check before conversion, which fails on unknown object types and removes stubs
         for tag in message_dict:
-            snaketag = camel_to_snake(tag)
-            if snaketag not in cls.model_fields:
+            if camel_to_snake(tag) not in cls.model_fields:
                 raise ValueError(
-                    f"class {cls.__name__} does not have attribute {snaketag}"
+                    f"Message {cls.__name__} cannot contain '{tag}' (in {message_path})"
                 )
+        to_import_json(message_dict, uuid_clash_mode=uuid_clash_mode)
         return cls.model_validate(message_dict)
 
     def export_message(self, message_file: Path):

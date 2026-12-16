@@ -9,10 +9,10 @@ from ..datatypes.DatasetStub import DatasetStub
 from ..datatypes.JobStub import JobStub
 from ..datatypes.LogisticalSampleStub import LogisticalSampleStub
 from ..datatypes.SampleStub import SampleStub
-from .MxlimsMessageStrict import MxlimsMessageStrict
+from .MxlimsMessageData import MxlimsMessageData
 
 
-class MxlimsMessage(MxlimsMessageStrict):
+class MxlimsMessage(MxlimsMessageData):
     """
     Message containing all possible objects, by type
     """

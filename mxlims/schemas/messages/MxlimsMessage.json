@@ -6,7 +6,7 @@
     "type": "object",
     "allOf": [
         {
-            "$ref": "../messages/MxlimsMessageStrict.json"
+            "$ref": "../messages/MxlimsMessageData.json"
         }
     ],
     "properties": {

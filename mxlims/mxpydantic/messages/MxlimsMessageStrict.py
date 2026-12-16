@@ -3,146 +3,16 @@
 
 from __future__ import annotations
 
-from pydantic import Field
+from pydantic import ConfigDict
 
-from ..objects.CollectionSweep import CollectionSweep
-from ..objects.Crystal import Crystal
-from ..objects.Dewar import Dewar
-from ..objects.DropRegion import DropRegion
-from ..objects.Macromolecule import Macromolecule
-from ..objects.MacromoleculeSample import MacromoleculeSample
-from ..objects.Medium import Medium
-from ..objects.MultiPin import MultiPin
-from ..objects.MxExperiment import MxExperiment
-from ..objects.MxProcessing import MxProcessing
-from ..objects.Pin import Pin
-from ..objects.PinPosition import PinPosition
-from ..objects.Plate import Plate
-from ..objects.PlateWell import PlateWell
-from ..objects.Puck import Puck
-from ..objects.ReflectionSet import ReflectionSet
-from ..objects.Shipment import Shipment
-from ..objects.VolumeScan import VolumeScan
-from ..objects.WellDrop import WellDrop
-from .BaseMessageData import BaseMessageData
+from .MxlimsMessageData import MxlimsMessageData
 
 
-class MxlimsMessageStrict(BaseMessageData):
+class MxlimsMessageStrict(MxlimsMessageData):
     """
     Message containing all possible objects, by type
     """
 
-    collection_sweep: dict[str, CollectionSweep] = Field(
-        default_factory=dict,
-        alias="CollectionSweep",
-        description="idString:object dictionary of CollectionSweeps.",
-        min_length=1,
-    )
-    crystal: dict[str, Crystal] = Field(
-        default_factory=dict,
-        alias="Crystal",
-        description="idString:object dictionary of Crystals.",
-        min_length=1,
-    )
-    dewar: dict[str, Dewar] = Field(
-        default_factory=dict,
-        alias="Dewar",
-        description="idString:object dictionary of Dewars.",
-        min_length=1,
-    )
-    drop_region: dict[str, DropRegion] = Field(
-        default_factory=dict,
-        alias="DropRegion",
-        description="idString:object dictionary of DropRegions.",
-        min_length=1,
-    )
-    macromolecule: dict[str, Macromolecule] = Field(
-        default_factory=dict,
-        alias="Macromolecule",
-        description="idString:object dictionary of Macromolecule (reference sample) objects.",
-        min_length=1,
-    )
-    macromolecule_sample: dict[str, MacromoleculeSample] = Field(
-        default_factory=dict,
-        alias="MacromoleculeSample",
-        description="idString:object dictionary of Macromolecule-containing sample objects.",
-        min_length=1,
-    )
-    medium: dict[str, Medium] = Field(
-        default_factory=dict,
-        alias="Medium",
-        description="idString:object dictionary of Medium (sample) objects.",
-        min_length=1,
-    )
-    mx_experiment: dict[str, MxExperiment] = Field(
-        default_factory=dict,
-        alias="MxExperiment",
-        description="idString:object dictionary of MxExperiments.",
-        min_length=1,
-    )
-    mx_processing: dict[str, MxProcessing] = Field(
-        default_factory=dict,
-        alias="MxProcessing",
-        description="idString:object dictionary of MxProcessings.",
-        min_length=1,
-    )
-    multi_pin: dict[str, MultiPin] = Field(
-        default_factory=dict,
-        alias="MultiPin",
-        description="idString:object dictionary of MultiPins.",
-        min_length=1,
-    )
-    pin: dict[str, Pin] = Field(
-        default_factory=dict,
-        alias="Pin",
-        description="idString:object dictionary of Pins.",
-        min_length=1,
-    )
-    pin_position: dict[str, PinPosition] = Field(
-        default_factory=dict,
-        alias="PinPosition",
-        description="idString:object dictionary of PinPositions.",
-        min_length=1,
-    )
-    plate: dict[str, Plate] = Field(
-        default_factory=dict,
-        alias="Plate",
-        description="idString:object dictionary of Plates.",
-        min_length=1,
-    )
-    plate_well: dict[str, PlateWell] = Field(
-        default_factory=dict,
-        alias="PlateWell",
-        description="idString:object dictionary of PlateWells.",
-        min_length=1,
-    )
-    puck: dict[str, Puck] = Field(
-        default_factory=dict,
-        alias="Puck",
-        description="idString:object dictionary of Pucks.",
-        min_length=1,
-    )
-    reflection_set: dict[str, ReflectionSet] = Field(
-        default_factory=dict,
-        alias="ReflectionSet",
-        description="idString:object dictionary of ReflectionSets.",
-        min_length=1,
-    )
-    shipment: dict[str, Shipment] = Field(
-        default_factory=dict,
-        alias="Shipment",
-        description="idString:object dictionary of Shipments.",
-        min_length=1,
-    )
-    volume_scan: dict[str, VolumeScan] = Field(
-        default_factory=dict,
-        alias="VolumeScan",
-        description="idString:object dictionary of VolumeScans.",
-        min_length=1,
-    )
-    well_drop: dict[str, WellDrop] = Field(
-        default_factory=dict,
-        alias="WellDrop",
-        description="idString:object dictionary of WellDrops.",
-        min_length=1,
+    model_config = ConfigDict(
+        extra="forbid",
     )

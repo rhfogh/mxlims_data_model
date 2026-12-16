@@ -11,10 +11,10 @@ from pydantic import ConfigDict, Field, ValidationInfo, field_validator
 from ..objects.Macromolecule import Macromolecule
 from ..objects.MacromoleculeSample import MacromoleculeSample
 from ..objects.Shipment import Shipment
-from .MxlimsMessageStrict import MxlimsMessageStrict
+from .MxlimsMessageData import MxlimsMessageData
 
 
-class ShipmentMessage(MxlimsMessageStrict):
+class ShipmentMessage(MxlimsMessageData):
     """
     Message containing a shipment of either frozen crystals or crystallization plates
     """

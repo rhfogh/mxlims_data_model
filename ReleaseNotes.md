@@ -6,6 +6,9 @@
 - Fixed bugs in handling of messages in Pydantic
 - Improved code generation options and removed some ad-hoc postprocessing
 - Refactored ShipmentMessage for clarity, bug fixing, and ease of extension
+- MxlimsMessageStrict JSON schema no longer accepts unknown top-level fields.
+  Contents shared between messages moved to the new MxlimsMessageData, which all messages
+  now extend; MxlimsMessage and ShipmentMessage no longer extend MxlimsMessageStrict
 
 ## Changes in version 0.6.14 (Tagged 0.6.14)
 - Renamed 'OSC' to 'Rotation' in CollectionSweep
