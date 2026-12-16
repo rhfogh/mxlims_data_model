@@ -28,6 +28,7 @@ import jsonschema
 from pathlib import Path
 from referencing import Registry, Resource
 from referencing.jsonschema import DRAFT202012
+import sys
 import traceback
 
 MXLIMS_DIR = Path(__file__).parent.parent
@@ -95,10 +96,14 @@ def validate_file_path(fpath: Path, schema:str=None, valid=True) -> bool:
         print("Validation FAILED")
     return passed
 
-def validate_all() -> None:
+def validate_all() -> bool:
     """Validate schemas against all test files in directory tree
 
-    Takes in files in .../all/ and in directory matching current version"""
+    Takes in files in .../all/ and in directory matching current version
+
+    :return: True if all tests passed, False if any failed or no tests were found"""
+    number_passed = 0
+    number_failed = 0
     basedir = Path(__file__).resolve().parent.parent / "test" / "json"
     registry = create_registry_from_directory()
     for top in ("all", "v" + VERSION):
@@ -111,23 +116,64 @@ def validate_all() -> None:
                 typdir = parts[-4]
                 test_passed = test_valid(fpath, registry, schemaname, typdir, valstr)
                 if test_passed:
+                    number_passed += 1
                     txt = "passed"
                 else:
+                    number_failed += 1
                     txt = "FAILED"
                 filename = fpath.relative_to(basedir).as_posix()
                 print (f"Test {txt} for {filename}")
 
-    print ("\nAll other tests passed")
+    if number_passed:
+        print ("\nAll other tests passed")
+    else:
+        print ("\nAll tests failed!")
+    return number_passed > 0 and number_failed == 0
+
+def find_missing_references(message: dict) -> list[tuple[str, str]]:
+    """Find references to objects that are not present in the message
+
+    The contents of 'extensions' are free-form, and are not checked
+
+    :param message: MXLIMS message, as loaded from JSON
+    :return: (location, reference) tuples for all references that do not resolve"""
+    missing = []
+
+    def resolves(reference: str) -> bool:
+        target = message
+        for key in reference.removeprefix("#/").split("/"):
+            if not isinstance(target, dict) or key not in target:
+                return False
+            target = target[key]
+        return True
+
+    def check(value, location: str) -> None:
+        if isinstance(value, dict):
+            reference = value.get("$ref")
+            if isinstance(reference, str) and not resolves(reference):
+                missing.append((location, reference))
+            for key, val in value.items():
+                if key != "extensions":
+                    check(val, f"{location}/{key}")
+        elif isinstance(value, list):
+            for ii, val in enumerate(value):
+                check(val, f"{location}/{ii}")
+
+    check(message, "#")
+    return missing
 
 def test_valid(
         fpath: Path, registry: Registry, schemaname: str, typdir: str, valstr: str
 ) -> bool:
-    """Validate fpath against typdir schema schemaname"""
+    """Validate fpath against typdir schema schemaname
+
+    For messages, references to objects missing from the message count as invalid"""
     schemafile = Path(__file__).resolve().parent.parent / "schemas" / typdir / schemaname
     validity = (valstr == "valid")
     try:
         schema = json.load(open(schemafile))
-        jsonschema.validate(instance=json.load(open(fpath)), schema=schema, registry=registry)
+        instance = json.load(open(fpath))
+        jsonschema.validate(instance=instance, schema=schema, registry=registry)
     except jsonschema.SchemaError as e:
         print("\nSCHEMA Error")
         print(traceback.format_exc())
@@ -146,6 +192,15 @@ to be on one of the specific properties,  e.g. an integer value in a string-type
         """
                 )
         return not validity
+    if typdir == "messages":
+        # Only messages contain the objects that their references point to
+        missing = find_missing_references(instance)
+        if missing:
+            if validity:
+                print("\nMISSING REFERENCES")
+                for location, reference in missing:
+                    print(f"{location} refers to missing object {reference}")
+            return not validity
     return validity
 
 
@@ -188,7 +243,9 @@ MXLIMS model validation and test. Assumes standard directory structure""",
     testfile = options_dict["testfile"]
     if testfile:
         fpath = Path(testfile).resolve()
-        validate_file_path(fpath, schema=options_dict.get("schema"))
+        all_passed = validate_file_path(fpath, schema=options_dict.get("schema"))
 
     else:
-        validate_all()
+        all_passed = validate_all()
+
+    sys.exit(0 if all_passed else 1)

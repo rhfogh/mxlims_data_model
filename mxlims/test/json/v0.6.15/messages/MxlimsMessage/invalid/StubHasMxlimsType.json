@@ -1,0 +1,18 @@
+{
+  "version": "0.6.15",
+  "Sample": {
+    "Sample1": {
+      "mxlimsType": "Sample",
+      "uuid": "13a41328-80ee-4b9a-9ef1-61e30a94dee4"
+    }
+  },
+  "MxExperiment": {
+    "MxExperiment1": {
+      "mxlimsType": "MxExperiment",
+      "uuid": "6c1f941a-43d8-4efd-8d9a-8efca754e664",
+      "sampleRef": {
+        "$ref": "#/Sample/Sample1"
+      }
+    }
+  }
+}

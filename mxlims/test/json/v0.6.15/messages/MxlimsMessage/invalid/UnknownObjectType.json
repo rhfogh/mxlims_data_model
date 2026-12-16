@@ -1,0 +1,24 @@
+{
+  "version": "0.6.15",
+  "Sample": {
+    "Sample1": {
+      "mxlimsBaseType": "Sample",
+      "uuid": "91e8326e-12ab-4cff-9a0f-d38c4308c0e7"
+    }
+  },
+  "MxExperiment": {
+    "MxExperiment1": {
+      "mxlimsType": "MxExperiment",
+      "uuid": "6c1f941a-43d8-4efd-8d9a-8efca754e664",
+      "sampleRef": {
+        "$ref": "#/Sample/Sample1"
+      }
+    }
+  },
+  "UnknownType": {
+    "UnknownType1": {
+      "mxlimsType": "UnknownType",
+      "uuid": "45d93ba9-8633-412b-af03-1f1fb9d9bdb1"
+    }
+  }
+}

@@ -20,7 +20,7 @@
         }
     },
     "required": [
-        "mxlimsType", "uuid"
+        "mxlimsBaseType", "uuid"
     ],
     "additionalProperties": false
 }

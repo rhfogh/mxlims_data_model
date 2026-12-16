@@ -1,0 +1,47 @@
+{
+  "version": "0.6.15",
+  "Sample": {
+    "Sample1": {
+      "mxlimsBaseType": "Sample",
+      "uuid": "f9c16f64-b17b-4a05-820b-17ffd2d3879e"
+    }
+  },
+  "LogisticalSample": {
+    "LogisticalSample1": {
+      "mxlimsBaseType": "LogisticalSample",
+      "uuid": "9cf87ed3-3e3c-4ace-bf81-06054397c01f"
+    }
+  },
+  "Job": {
+    "Job1": {
+      "mxlimsBaseType": "Job",
+      "uuid": "f7fd87b7-ede4-45c9-a5f7-06c8ba70b5af"
+    }
+  },
+  "Dataset": {
+    "Dataset1": {
+      "mxlimsBaseType": "Dataset",
+      "uuid": "92bab57b-2744-4424-9aa8-ae39233ec572"
+    }
+  },
+  "MxExperiment": {
+    "MxExperiment1": {
+      "mxlimsType": "MxExperiment",
+      "uuid": "0bbe7ade-9b4e-4d43-9bca-a2bc69d30f42",
+      "sampleRef": {
+        "$ref": "#/Sample/Sample1"
+      },
+      "logisticalSampleRef": {
+        "$ref": "#/LogisticalSample/LogisticalSample1"
+      },
+      "startedFromRef": {
+        "$ref": "#/Job/Job1"
+      },
+      "referenceDataRefs": [
+        {
+          "$ref": "#/Dataset/Dataset1"
+        }
+      ]
+    }
+  }
+}
