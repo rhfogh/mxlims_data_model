@@ -473,8 +473,6 @@ class {classname}(MxlimsObject, Base{classname}, {classname}Data):
             if "list[UUID]" in lines[ii]:
                 lines[ii+1] = lines[ii+1].replace("None", "default_factory=list")
         fp1.write_text("\n".join(lines))
-        # txtlist.append("\n".join(lines))
-        # fp1.unlink()
 
         # Add API properties for links
         for dummy, linkdict in sorted(objdict["links"].items()):
