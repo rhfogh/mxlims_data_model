@@ -159,7 +159,7 @@ def generate_mxlims(dirname: str | None = None) -> None :
             os.remove(fp0)
     for classname, objdict in object_dicts.items():
         make_pydantic_object(pydantic_dir, objdict)
-    (pydantic_dir / "core" / BasicTypes.py).unlink()
+    (pydantic_dir / "core" / "BasicTypes.py").unlink()
     # for fp0 in (pydantic_dir / "core").iterdir():
     #     if fp0.is_file():
     #         os.remove(fp0)
@@ -468,8 +468,7 @@ class {classname}(MxlimsObject, Base{classname}, {classname}Data):
         # Fix _id fields in Base classes
         fp1 = pydantic_dir / "core" / f"Base{classname}.py"
         text = fp1.read_text(encoding="utf-8")
-        text1 = text.split('"""')[-1]
-        lines = text1.splitlines()
+        lines = text.splitlines()
         for ii in range(len(lines)):
             if "list[UUID]" in lines[ii]:
                 lines[ii+1] = lines[ii+1].replace("None", "default_factory=list")
