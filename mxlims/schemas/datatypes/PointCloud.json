@@ -72,5 +72,6 @@
     },
     "required": [
         "position"
-    ]
+    ],
+    "additionalProperties": false
 }

@@ -9,6 +9,10 @@
 - MxlimsMessageStrict JSON schema no longer accepts unknown top-level fields.
   Contents shared between messages moved to the new MxlimsMessageData, which all messages
   now extend; MxlimsMessage and ShipmentMessage no longer extend MxlimsMessageStrict
+- Fixed limits for CC_one_half and CC_ano, which accepted only the value -1.0. The range is now -1.0 to 1.0
+- Rectangle and PointCloud JSON schemas no longer accept unknown fields
+- Fixed incorrect $id, titles and examples in schemas
+- Added Python tests in mxlims/test, checking schema consistency and the generated Pydantic
 
 ## Changes in version 0.6.14 (Tagged 0.6.14)
 - Renamed 'OSC' to 'Rotation' in CollectionSweep

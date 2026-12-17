@@ -30,10 +30,10 @@ class SampleComponent(BaseModel):
         None, description="Smile string defining component", title="Smiles"
     )
     selfies: str | None = Field(
-        None, description="Selfies string defining component", title="Smiles"
+        None, description="Selfies string defining component", title="Selfies"
     )
     sequence: str | None = Field(
-        None, description="Sequence string defining component", title="Smiles"
+        None, description="Sequence string defining component", title="Sequence"
     )
     identifiers: (
         dict[

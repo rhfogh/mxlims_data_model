@@ -1,5 +1,5 @@
 {
-    "$id": "https://mxlims.org/schemas/core/Job.json",
+    "$id": "https://mxlims.org/schemas/core/BaseJob.json",
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "description": "Base class for MXLIMS Jobs - an experiment or calculation producing Datasets. Used *only* for in-memory implementation, not for JSON files.",
     "title": "BaseJob",

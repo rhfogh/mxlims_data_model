@@ -44,6 +44,7 @@ class VolumeScanData(BaseModel):
         "Box",
         alias="boundingBoxShape",
         description="The shape of the bounding box used.",
+        examples=["Box", "Ellipsoid"],
         title="Bounding Box Shape",
     )
     result_volume: PointCloud | None = Field(

@@ -1,5 +1,5 @@
 {
-    "$id": "https://mxlims.org/schemas/datatypes/SpaceGroupNameChiral.json",
+    "$id": "https://mxlims.org/schemas/datatypes/Enumerations.json",
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$defs":{
         "ImageLightType": {

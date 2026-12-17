@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 from mxlims.impl.MxlimsBase import BaseModel
-from pydantic import Field, NonNegativeInt, PositiveFloat, confloat
+from pydantic import ConfigDict, Field, NonNegativeInt, PositiveFloat, confloat
 
 from .ThreeVector import ThreeVector
 
@@ -14,6 +14,9 @@ class PointCloud(BaseModel):
     A cloud of scanned points. Except for 'position' and 'score' attributes are lists of values, so that the n'th value of each together characterise the n'th point
     """
 
+    model_config = ConfigDict(
+        extra="forbid",
+    )
     position: dict[str, float] = Field(
         ...,
         description="Dictionary string:float with position of all axes, rotations or translations, by name. Units are mm for distances, degrees for angles. The position must specify a point that can be used for acquisition without further analysis",

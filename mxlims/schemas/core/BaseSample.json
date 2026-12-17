@@ -1,5 +1,5 @@
 {
-    "$id": "https://mxlims.org/schemas/core/Sample.json",
+    "$id": "https://mxlims.org/schemas/core/BaseSample.json",
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "description": "Base class for MXLIMS Prepared Samples describing Sample content. Used *only* for in-memory implementation, not for JSON files.",
     "title": "BaseSample",

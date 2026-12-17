@@ -26,7 +26,7 @@ class DropImageData(BaseModel):
     timestamp: AwareDatetime | None = Field(
         None,
         description="The date and time when the image was captured. This is to be specified in UTC and conform to ISO 8601.",
-        examples=["2024-04-24T14:30:16Z", "20240424T143016Z"],
+        examples=["2024-04-24T14:30:16Z"],
     )
     data: str = Field(..., description="The image, UUencoded.")
 
@@ -48,7 +48,7 @@ class DropImageUrl(BaseModel):
     timestamp: AwareDatetime | None = Field(
         None,
         description="The date and time when the image was captured. This is to be specified in UTC and conform to ISO 8601.",
-        examples=["2024-04-24T14:30:16Z", "20240424T143016Z"],
+        examples=["2024-04-24T14:30:16Z"],
     )
     url: HttpUrl = Field(
         ...,

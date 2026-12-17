@@ -66,10 +66,10 @@ class ReflectionStatistics(BaseModel):
     i_over_sig_i: float | None = Field(
         None, alias="I_over_SigI", description="Average I / sigma(I)", title="I/SigI"
     )
-    cc_one_half: confloat(ge=-1.0, le=-1.0) | None = Field(
+    cc_one_half: confloat(ge=-1.0, le=1.0) | None = Field(
         None, alias="CC_one_half", description="CC 1/2", title="CC(1/2)"
     )
-    cc_ano: confloat(ge=-1.0, le=-1.0) | None = Field(
+    cc_ano: confloat(ge=-1.0, le=1.0) | None = Field(
         None, alias="CC_ano", description="CC_ano", title="CC_ano"
     )
     sig_ano: float | None = Field(

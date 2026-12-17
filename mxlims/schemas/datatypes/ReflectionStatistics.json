@@ -64,14 +64,14 @@
         "CC_one_half": {
             "type": "number",
             "minimum": -1.0,
-            "maximum": -1.0,
+            "maximum": 1.0,
             "title": "CC(1/2)",
             "description": "CC 1/2"
         },
         "CC_ano": {
             "type": "number",
             "minimum": -1.0,
-            "maximum": -1.0,
+            "maximum": 1.0,
             "title": "CC_ano",
             "description": "CC_ano"
         },

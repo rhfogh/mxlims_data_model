@@ -101,6 +101,10 @@ a manually coded im[plementation class, and code generation procedures for pydan
 There is a prototype Python implementation, generated using the mxlims/impl/generate_code.py script.
 There is also a test MXCuBE integration. See the relevant mxcubecore WIP pull requests for details.
 
+## Tests
+
+Run the tests from the mxlims_data_model directory with: python -m unittest discover -s mxlims/test
+
 ## Data conversion
 
 For getting the full benefit of the MXLIMS model and standardisation

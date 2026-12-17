@@ -1,5 +1,5 @@
 {
-    "$id": "https://mxlims.org/schemas/core/Dataset.json",
+    "$id": "https://mxlims.org/schemas/core/BaseDataset.json",
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "description": "Base class for MXLIMS Datasets. Used *only* for in-memory implementation, not for JSON files.",
     "title": "BaseDataset",

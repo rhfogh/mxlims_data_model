@@ -45,7 +45,7 @@
             "default": "Box",
             "type": "string",
             "description": "The shape of the bounding box used.",
-            "Examples": [
+            "examples": [
                 "Box",
                 "Ellipsoid"
             ],
