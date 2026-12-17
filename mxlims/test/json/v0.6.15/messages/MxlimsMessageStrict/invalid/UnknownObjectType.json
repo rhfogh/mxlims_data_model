@@ -1,0 +1,204 @@
+{
+  "version": "0.6.15",
+  "CollectionSweep": {
+    "CollectionSweep1": {
+      "sweepType": "simple",
+      "exposureTime": 0.02,
+      "imageWidth": 0.1,
+      "offset": 0.0,
+      "numberTriggers": 0,
+      "numberImagesPerTrigger": 0,
+      "energy": 12.4,
+      "transmission": 99.938,
+      "resolution": 3.70003271512822,
+      "detectorRoiMode": "0",
+      "beamPosition": [
+        1565.715,
+        1718.812154
+      ],
+      "beamSize": [
+        0.05,
+        0.05
+      ],
+      "beamShape": "rectangular",
+      "axisPositionsStart": {
+        "omega": 0.0,
+        "kappa": 7.670665318016763,
+        "kappa_phi": 4.046319755813336,
+        "focus": 8.446882725225578,
+        "phiy": 3.4764862218606782,
+        "phiz": 3.966302308217749,
+        "sampx": 5.672644457197013,
+        "sampy": 8.391970709838379,
+        "detector_distance": 416.77
+      },
+      "axisPositionsEnd": {
+        "omega": 181.2
+      },
+      "scanAxis": "omega",
+      "scans": [
+        {
+          "scanPositionStart": 0.0,
+          "firstImageNumber": 1,
+          "numberImages": 12,
+          "ordinal": 0
+        },
+        {
+          "scanPositionStart": 36.0,
+          "firstImageNumber": 361,
+          "numberImages": 12,
+          "ordinal": 1
+        },
+        {
+          "scanPositionStart": 72.0,
+          "firstImageNumber": 721,
+          "numberImages": 12,
+          "ordinal": 2
+        },
+        {
+          "scanPositionStart": 108.0,
+          "firstImageNumber": 1081,
+          "numberImages": 12,
+          "ordinal": 3
+        },
+        {
+          "scanPositionStart": 144.0,
+          "firstImageNumber": 1441,
+          "numberImages": 12,
+          "ordinal": 4
+        },
+        {
+          "scanPositionStart": 180.0,
+          "firstImageNumber": 1801,
+          "numberImages": 12,
+          "ordinal": 5
+        }
+      ],
+      "fileType": "cbf",
+      "prefix": "4k61",
+      "filenameTemplate": "4k61_1_%04d.cbf",
+      "path": "/home/rhfogh/calc/mxcube_data/visitor/idtest0/mxcubetest/20260907/RAW_DATA/4k61_001/characterisation",
+      "mxlimsType": "CollectionSweep",
+      "uuid": "8bc9cd8d-7c6a-4c26-97d1-272d8193d54b",
+      "role": "Characterisation",
+      "sourceRef": {
+        "$ref": "#/MxExperiment/MxExperiment1"
+      }
+    },
+    "CollectionSweep2": {
+      "sweepType": "simple",
+      "exposureTime": 0.127719,
+      "imageWidth": 0.2,
+      "offset": 0.0,
+      "numberTriggers": 0,
+      "numberImagesPerTrigger": 0,
+      "energy": 12.4,
+      "transmission": 99.992,
+      "resolution": 3.70003271512822,
+      "detectorRoiMode": "0",
+      "beamPosition": [
+        1565.715,
+        1718.812154
+      ],
+      "beamSize": [
+        0.05,
+        0.05
+      ],
+      "beamShape": "rectangular",
+      "axisPositionsStart": {
+        "omega": -142.000000000043,
+        "kappa": 0.0,
+        "kappa_phi": 0.0,
+        "focus": 8.446882725225578,
+        "phiy": 3.504014221860678,
+        "phiz": 3.958274308217749,
+        "sampx": 5.665954457197013,
+        "sampy": 8.391524709838379,
+        "detector_distance": 416.77
+      },
+      "axisPositionsEnd": {
+        "omega": 49.999999999957
+      },
+      "scanAxis": "omega",
+      "scans": [
+        {
+          "scanPositionStart": -142.000000000043,
+          "firstImageNumber": 1,
+          "numberImages": 960,
+          "ordinal": 6
+        }
+      ],
+      "fileType": "cbf",
+      "prefix": "4k61_G1B1",
+      "filenameTemplate": "4k61_G1B1_2_%04d.cbf",
+      "path": "/home/rhfogh/calc/mxcube_data/visitor/idtest0/mxcubetest/20260907/RAW_DATA/4k61_001/main",
+      "mxlimsType": "CollectionSweep",
+      "uuid": "45985639-afcd-41a5-8266-754c211b59db",
+      "role": "Result",
+      "sourceRef": {
+        "$ref": "#/MxExperiment/MxExperiment1"
+      }
+    }
+  },
+  "MacromoleculeSample": {
+    "MacromoleculeSample1": {
+      "mxlimsType": "MacromoleculeSample",
+      "uuid": "b548ce98-aad9-11f1-a989-c4474e33fb12",
+      "name": "4k61"
+    }
+  },
+  "MxExperiment": {
+    "MxExperiment1": {
+      "experimentStrategy": "gphl.native.minimal",
+      "expectedResolution": 1.7,
+      "radiationSensitivity": 1.0,
+      "snapshotCount": 0,
+      "measuredFlux": 229865052986.62003,
+      "radiationDose": 4.7854,
+      "expectedSpaceGroupName": "I4",
+      "expectedUnitCell": {
+        "a": 86.75,
+        "b": 86.75,
+        "c": 85.6276,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0
+      },
+      "selectedSpaceGroupName": "I4",
+      "selectedUnitCell": {
+        "a": 86.75,
+        "b": 86.75,
+        "c": 85.6276,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0
+      },
+      "mxlimsType": "MxExperiment",
+      "uuid": "86e774cb-51b7-4920-8ca5-5c742c901b18",
+      "extensions": {
+        "workflow.gphl.co": {
+          "strategy_type": "native",
+          "angular_tolerance": 1.0,
+          "clip_kappa": 1.0,
+          "maximum_chi": 48.0,
+          "allow_duplicate_orientations": 0,
+          "delphi_block": 4.8,
+          "stratcal_step": 0.6,
+          "variant": "minimal",
+          "experiment_strategy": "gphl.native.minimal"
+        }
+      },
+      "startTime": "2026-09-07T16:32:25.126821Z",
+      "endTime": "2026-09-07T16:40:41.675170Z",
+      "sampleRef": {
+        "$ref": "#/MacromoleculeSample/MacromoleculeSample1"
+      }
+    }
+  },
+  "UnknownType": {
+    "UnknownType1": {
+      "mxlimsType": "UnknownType",
+      "uuid": "7f038638-d294-4c57-aab7-bdeb90bf1020"
+    }
+  }
+}
