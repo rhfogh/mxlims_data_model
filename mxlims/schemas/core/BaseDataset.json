@@ -1,8 +1,8 @@
 {
     "$id": "https://mxlims.org/schemas/core/Dataset.json",
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "description": "Base class for MXLIMS Datasets",
-    "title": "Dataset",
+    "description": "Base class for MXLIMS Datasets. Used *only* for in-memory implementation, not for JSON files.",
+    "title": "BaseDataset",
     "type": "object",
     "properties": {
         "sourceId": {

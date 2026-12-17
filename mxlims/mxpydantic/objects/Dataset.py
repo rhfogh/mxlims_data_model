@@ -7,12 +7,13 @@ from typing import Literal, TYPE_CHECKING
 from uuid import UUID, uuid1
 from mxlims.core.MxlimsObject import MxlimsObject
 from ..data.DatasetData import DatasetData
+from ..core.BaseDataset import BaseDataset
 if TYPE_CHECKING:
     from .Job import Job
     from .LogisticalSample import LogisticalSample
     from typing_extensions import Self
 
-class Dataset(MxlimsObject, DatasetData):
+class Dataset(MxlimsObject, BaseDataset, DatasetData):
     """MXLIMS pydantic model class for Dataset
     """
 
@@ -36,22 +37,6 @@ class Dataset(MxlimsObject, DatasetData):
         description="Permanent unique identifier string",
         title="Uuid",
         frozen=True
-    )
-
-    source_id: UUID | None = Field(
-        None, alias="sourceId", description="uuid for Dataset source", title="SourceId"
-    )
-    derived_from_id: UUID | None = Field(
-        None,
-        alias="derivedFromId",
-        description="uuid for Dataset from which Dataset is derived",
-        title="DerivedFromId",
-    )
-    logistical_sample_id: UUID | None = Field(
-        None,
-        alias="logisticalSampleId",
-        description="uuid for LogisticalSample related to Dataset",
-        title="LogisticalSampleId",
     )
     @property
     def derived_datasets(self) -> list[Dataset]:

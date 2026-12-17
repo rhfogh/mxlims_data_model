@@ -18,29 +18,30 @@
 <body onload="anchorOnLoad();" id="root">
 
     <div class="breadcrumbs"></div> <h1>LogisticalSample</h1><span class="badge badge-dark value-type">Type: object</span><br/>
-<span class="description"><p>Base class for MXLIMS Logistical Samples</p>
-
-<p>describing Sample containers and locations<br />
-(from Dewars and Plates to drops, pins and crystals)</p>
+<span class="description"><p>Logistical Sample core vlass.</p>
 </span>
+
+    
+
+    
         
 
         
         
 
         
-<div class="accordion" id="accordionsampleId">
+<div class="accordion" id="accordionmxlimsType">
     <div class="card">
-        <div class="card-header" id="headingsampleId">
+        <div class="card-header" id="headingmxlimsType">
             <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#sampleId"
-                        aria-expanded="" aria-controls="sampleId" onclick="setAnchor('#sampleId')"><span class="property-name">sampleId</span></button>
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#mxlimsType"
+                        aria-expanded="" aria-controls="mxlimsType" onclick="setAnchor('#mxlimsType')"><span class="property-name">mxlimsType</span> <span class="badge badge-warning required-property">Required</span></button>
             </h2>
         </div>
 
-        <div id="sampleId"
-             class="collapse property-definition-div" aria-labelledby="headingsampleId"
-             data-parent="#accordionsampleId">
+        <div id="mxlimsType"
+             class="collapse property-definition-div" aria-labelledby="headingmxlimsType"
+             data-parent="#accordionmxlimsType">
             <div class="card-body pl-5">
 
     <div class="breadcrumbs">root
@@ -50,9 +51,9 @@
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#sampleId" onclick="anchorLink('sampleId')">sampleId</a></div><h4>SampleId</h4><span class="badge badge-dark value-type">Type: string</span><span class="badge badge-info value-type">Format: uuid</span><br/>
-<span class="description"><p>uuid for constituent sample</p>
-</span><span class="pattern-value" id="sampleId_pattern">Must match regular expression: <code>^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$</code></span>
+    <a href="#mxlimsType" onclick="anchorLink('mxlimsType')">mxlimsType</a></div><h4>MxlimsType</h4><span class="badge badge-dark value-type">Type: string</span><br/>
+<span class="description"><p>The type of the MXLIMS object. Fixed for each subtype schema</p>
+</span>
         
 
         
@@ -63,18 +64,18 @@
         </div>
     </div>
 </div>
-<div class="accordion" id="accordioncontainerId">
+<div class="accordion" id="accordionmxlimsBaseType">
     <div class="card">
-        <div class="card-header" id="headingcontainerId">
+        <div class="card-header" id="headingmxlimsBaseType">
             <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#containerId"
-                        aria-expanded="" aria-controls="containerId" onclick="setAnchor('#containerId')"><span class="property-name">containerId</span></button>
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#mxlimsBaseType"
+                        aria-expanded="" aria-controls="mxlimsBaseType" onclick="setAnchor('#mxlimsBaseType')"><span class="property-name">mxlimsBaseType</span></button>
             </h2>
         </div>
 
-        <div id="containerId"
-             class="collapse property-definition-div" aria-labelledby="headingcontainerId"
-             data-parent="#accordioncontainerId">
+        <div id="mxlimsBaseType"
+             class="collapse property-definition-div" aria-labelledby="headingmxlimsBaseType"
+             data-parent="#accordionmxlimsBaseType">
             <div class="card-body pl-5">
 
     <div class="breadcrumbs">root
@@ -84,9 +85,790 @@
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#containerId" onclick="anchorLink('containerId')">containerId</a></div><h4>containerId</h4><span class="badge badge-dark value-type">Type: string</span><span class="badge badge-info value-type">Format: uuid</span><br/>
-<span class="description"><p>uuid for LogisticalSample container</p>
-</span><span class="pattern-value" id="containerId_pattern">Must match regular expression: <code>^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$</code></span>
+    <a href="#mxlimsBaseType" onclick="anchorLink('mxlimsBaseType')">mxlimsBaseType</a></div><h4>MxlimsBaseType</h4><span class="badge badge-dark value-type">Type: string</span><br/>
+<span class="description"><p>The core type of the MXLIMS object (Job, Dataset, Sample, or LogisticalSample). Fixed for each subtype schema</p>
+</span>
+        
+
+        
+        
+
+        
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionuuid">
+    <div class="card">
+        <div class="card-header" id="headinguuid">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#uuid"
+                        aria-expanded="" aria-controls="uuid" onclick="setAnchor('#uuid')"><span class="property-name">uuid</span></button>
+            </h2>
+        </div>
+
+        <div id="uuid"
+             class="collapse property-definition-div" aria-labelledby="headinguuid"
+             data-parent="#accordionuuid">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#uuid" onclick="anchorLink('uuid')">uuid</a></div><h4>Uuid</h4><span class="badge badge-dark value-type">Type: string</span><span class="badge badge-info value-type">Format: uuid</span><br/>
+<span class="description"><p>Permanent unique identifier string</p>
+</span><span class="pattern-value" id="uuid_pattern">Must match regular expression: <code>^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$</code></span>
+        
+
+        
+        
+
+        
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionextensions">
+    <div class="card">
+        <div class="card-header" id="headingextensions">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#extensions"
+                        aria-expanded="" aria-controls="extensions" onclick="setAnchor('#extensions')"><span class="property-name">extensions</span></button>
+            </h2>
+        </div>
+
+        <div id="extensions"
+             class="collapse property-definition-div" aria-labelledby="headingextensions"
+             data-parent="#accordionextensions">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#extensions" onclick="anchorLink('extensions')">extensions</a></div><h4>Extensions</h4><span class="badge badge-dark value-type">Type: object</span><br/>
+<span class="description"><p>Keyword-value dictionary string:object of extensions. The key must be a valid domain name pointing to the site 'owning' the extensions, but need not be resolvable.</p>
+</span>
+        
+
+        
+        
+
+        
+<div class="accordion" id="accordionextensions_additionalProperties">
+    <div class="card">
+        <div class="card-header" id="headingextensions_additionalProperties">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#extensions_additionalProperties"
+                        aria-expanded="" aria-controls="extensions_additionalProperties" onclick="setAnchor('#extensions_additionalProperties')"><em><span class="property-name">Additional Properties</span></em></button>
+            </h2>
+        </div>
+
+        <div id="extensions_additionalProperties"
+             class="collapse property-definition-div" aria-labelledby="headingextensions_additionalProperties"
+             data-parent="#accordionextensions_additionalProperties">
+            <div class="card-body pl-5"><p class="additional-properties">Each additional property must conform to the following schema</p>
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#extensions" onclick="anchorLink('extensions')">extensions</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#extensions_additionalProperties" onclick="anchorLink('extensions_additionalProperties')">additionalProperties</a></div><span class="badge badge-dark value-type">Type: object</span><br/>
+
+        
+
+        
+        
+
+        
+            </div>
+        </div>
+    </div>
+</div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionidentifiers">
+    <div class="card">
+        <div class="card-header" id="headingidentifiers">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#identifiers"
+                        aria-expanded="" aria-controls="identifiers" onclick="setAnchor('#identifiers')"><span class="property-name">identifiers</span></button>
+            </h2>
+        </div>
+
+        <div id="identifiers"
+             class="collapse property-definition-div" aria-labelledby="headingidentifiers"
+             data-parent="#accordionidentifiers">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#identifiers" onclick="anchorLink('identifiers')">identifiers</a></div><h4>Identifiers</h4><span class="badge badge-dark value-type">Type: object</span><br/>
+<span class="description"><p>Keyword-value dictionary string:string of site-specific object identifiers. The key must be a valid domain name pointing to the site 'owning' the extensions, but need not be resolvable.</p>
+</span> <span class="badge badge-info no-additional">No Additional Properties</span>
+        
+
+        
+        
+
+        
+<div class="accordion" id="accordionidentifiers_pattern1">
+    <div class="card">
+        <div class="card-header" id="headingidentifiers_pattern1">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#identifiers_pattern1"
+                        aria-expanded="" aria-controls="identifiers_pattern1" onclick="setAnchor('#identifiers_pattern1')"><span class="property-name">(?i)^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$</span> <span class="badge badge-info pattern-property">Pattern Property</span></button>
+            </h2>
+        </div>
+
+        <div id="identifiers_pattern1"
+             class="collapse property-definition-div" aria-labelledby="headingidentifiers_pattern1"
+             data-parent="#accordionidentifiers_pattern1">
+            <div class="card-body pl-5"><h2 class="handle">
+                        <label>Pattern Property</label>
+                    </h2>
+                    <p>All properties whose name matches the following regular expression must respect the following conditions</p>
+                    <span class="pattern-value">Property name regular expression: <code>(?i)^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$</code></span>
+                    <br/>
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#identifiers" onclick="anchorLink('identifiers')">identifiers</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#identifiers_pattern1" onclick="anchorLink('identifiers_pattern1')">(?i)^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
+
+        
+
+        
+        
+
+        
+            </div>
+        </div>
+    </div>
+</div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionurls">
+    <div class="card">
+        <div class="card-header" id="headingurls">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#urls"
+                        aria-expanded="" aria-controls="urls" onclick="setAnchor('#urls')"><span class="property-name">urls</span></button>
+            </h2>
+        </div>
+
+        <div id="urls"
+             class="collapse property-definition-div" aria-labelledby="headingurls"
+             data-parent="#accordionurls">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#urls" onclick="anchorLink('urls')">urls</a></div><h4>Urls</h4><span class="badge badge-dark value-type">Type: object</span><br/>
+<span class="description"><p>Keyword-value dictionary string:urlstring of site-specific object urls. The key must be a valid domain name pointing to the site 'owning' the extensions, but need not be resolvable.</p>
+</span>
+        
+
+        
+        
+
+        
+<div class="accordion" id="accordionurls_additionalProperties">
+    <div class="card">
+        <div class="card-header" id="headingurls_additionalProperties">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#urls_additionalProperties"
+                        aria-expanded="" aria-controls="urls_additionalProperties" onclick="setAnchor('#urls_additionalProperties')"><em><span class="property-name">Additional Properties</span></em></button>
+            </h2>
+        </div>
+
+        <div id="urls_additionalProperties"
+             class="collapse property-definition-div" aria-labelledby="headingurls_additionalProperties"
+             data-parent="#accordionurls_additionalProperties">
+            <div class="card-body pl-5"><p class="additional-properties">Each additional property must conform to the following schema</p>
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#urls" onclick="anchorLink('urls')">urls</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#urls_additionalProperties" onclick="anchorLink('urls_additionalProperties')">additionalProperties</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
+
+
+    <span class="pattern-value" id="urls_additionalProperties_pattern">Must match regular expression: <code>^https?://(?:[a-zA-Z0-9\-]+\.)+[a-zA-Z]{2,}(?::\d+)?(?:/[^\s]*)?$</code></span>
+        
+
+        
+        
+
+        
+            </div>
+        </div>
+    </div>
+</div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionannotation">
+    <div class="card">
+        <div class="card-header" id="headingannotation">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#annotation"
+                        aria-expanded="" aria-controls="annotation" onclick="setAnchor('#annotation')"><span class="property-name">annotation</span></button>
+            </h2>
+        </div>
+
+        <div id="annotation"
+             class="collapse property-definition-div" aria-labelledby="headingannotation"
+             data-parent="#accordionannotation">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#annotation" onclick="anchorLink('annotation')">annotation</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
+<span class="description"><p>Comment or annotation.</p>
+</span>
+        
+
+        
+        
+
+        
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionname">
+    <div class="card">
+        <div class="card-header" id="headingname">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#name"
+                        aria-expanded="" aria-controls="name" onclick="setAnchor('#name')"><span class="property-name">name</span></button>
+            </h2>
+        </div>
+
+        <div id="name"
+             class="collapse property-definition-div" aria-labelledby="headingname"
+             data-parent="#accordionname">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#name" onclick="anchorLink('name')">name</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
+<span class="description"><p>Human-readable name.</p>
+</span>
+        
+
+        
+        
+
+        
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionsampleRef">
+    <div class="card">
+        <div class="card-header" id="headingsampleRef">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#sampleRef"
+                        aria-expanded="" aria-controls="sampleRef" onclick="setAnchor('#sampleRef')"><span class="property-name">sampleRef</span></button>
+            </h2>
+        </div>
+
+        <div id="sampleRef"
+             class="collapse property-definition-div" aria-labelledby="headingsampleRef"
+             data-parent="#accordionsampleRef">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#sampleRef" onclick="anchorLink('sampleRef')">sampleRef</a></div><br/>
+<div class="all-of-value" id="sampleRef_allOf"><h2 class="handle">
+  <label>All of</label>
+</h2><ul class="nav nav-tabs" id="tabssampleRef_allOf_allOf" role="tablist"><li class="nav-item">
+            <a class="nav-link active allOf-option"
+               id="sampleRef_allOf_i0" data-toggle="tab" href="#tab-pane_sampleRef_allOf_i0" role="tab"
+               onclick="setAnchor('#sampleRef_allOf_i0')"
+            >Requirement 1</a>
+        </li><li class="nav-item">
+            <a class="nav-link allOf-option"
+               id="sampleRef_allOf_i1" data-toggle="tab" href="#tab-pane_sampleRef_allOf_i1" role="tab"
+               onclick="setAnchor('#sampleRef_allOf_i1')"
+            >SampleRef</a>
+        </li></ul>
+<div class="tab-content card"><div class="tab-pane fade card-body active show"
+             id="tab-pane_sampleRef_allOf_i0" role="tabpanel">
+            
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#sampleRef" onclick="anchorLink('sampleRef')">sampleRef</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#sampleRef_allOf" onclick="anchorLink('sampleRef_allOf')">allOf</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#sampleRef_allOf_i0" onclick="anchorLink('sampleRef_allOf_i0')">item 0</a></div><span class="badge badge-dark value-type">Type: object</span><br/>
+
+        
+
+        
+        
+
+        
+        </div><div class="tab-pane fade card-body "
+             id="tab-pane_sampleRef_allOf_i1" role="tabpanel">
+            
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#sampleRef" onclick="anchorLink('sampleRef')">sampleRef</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#sampleRef_allOf" onclick="anchorLink('sampleRef_allOf')">allOf</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#sampleRef_allOf_i1" onclick="anchorLink('sampleRef_allOf_i1')">SampleRef</a></div><h4>SampleRef</h4><span class="badge badge-dark value-type">Type: object</span><br/>
+<span class="description"><p>Reference to Sample</p>
+</span>
+
+     <span class="badge badge-info no-additional">No Additional Properties</span>
+        
+
+        
+        
+
+        
+<div class="accordion" id="accordionsampleRef_allOf_i1_mxlimsType">
+    <div class="card">
+        <div class="card-header" id="headingsampleRef_allOf_i1_mxlimsType">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#sampleRef_allOf_i1_mxlimsType"
+                        aria-expanded="" aria-controls="sampleRef_allOf_i1_mxlimsType" onclick="setAnchor('#sampleRef_allOf_i1_mxlimsType')"><span class="property-name">mxlimsType</span></button>
+            </h2>
+        </div>
+
+        <div id="sampleRef_allOf_i1_mxlimsType"
+             class="collapse property-definition-div" aria-labelledby="headingsampleRef_allOf_i1_mxlimsType"
+             data-parent="#accordionsampleRef_allOf_i1_mxlimsType">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#sampleRef" onclick="anchorLink('sampleRef')">sampleRef</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#sampleRef_allOf" onclick="anchorLink('sampleRef_allOf')">allOf</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#sampleRef_allOf_i1" onclick="anchorLink('sampleRef_allOf_i1')">SampleRef</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#sampleRef_allOf_i1_mxlimsType" onclick="anchorLink('sampleRef_allOf_i1_mxlimsType')">mxlimsType</a></div><h4>MxlimsType</h4><span class="badge badge-dark value-type">Type: const</span> <span class="badge badge-success default-value">Default: "Sample"</span><br/>
+<span class="description"><p>The type of the MXLIMS object referred to.</p>
+</span><span class="const-value" id="sampleRef_allOf_i1_mxlimsType_const">Specific value: <code>"Sample"</code></span>
+        
+
+        
+        
+
+        
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionsampleRef_allOf_i1_ref">
+    <div class="card">
+        <div class="card-header" id="headingsampleRef_allOf_i1_ref">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#sampleRef_allOf_i1_ref"
+                        aria-expanded="" aria-controls="sampleRef_allOf_i1_ref" onclick="setAnchor('#sampleRef_allOf_i1_ref')"><span class="property-name">$ref</span> <span class="badge badge-warning required-property">Required</span></button>
+            </h2>
+        </div>
+
+        <div id="sampleRef_allOf_i1_ref"
+             class="collapse property-definition-div" aria-labelledby="headingsampleRef_allOf_i1_ref"
+             data-parent="#accordionsampleRef_allOf_i1_ref">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#sampleRef" onclick="anchorLink('sampleRef')">sampleRef</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#sampleRef_allOf" onclick="anchorLink('sampleRef_allOf')">allOf</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#sampleRef_allOf_i1" onclick="anchorLink('sampleRef_allOf_i1')">SampleRef</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#sampleRef_allOf_i1_ref" onclick="anchorLink('sampleRef_allOf_i1_ref')">$ref</a></div><h4>JSONreference</h4><span class="badge badge-dark value-type">Type: string</span><br/>
+<span class="description"><p>JSON reference to object in std. message, using uuid-based links.</p>
+</span><span class="pattern-value" id="sampleRef_allOf_i1_ref_pattern">Must match regular expression: <code>^#/Sample/Sample[1-9][0-9]*$</code></span>
+        
+
+        
+        
+
+        
+            </div>
+        </div>
+    </div>
+</div>
+        </div></div></div>
+        
+
+        
+        
+
+        
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordioncontainerRef">
+    <div class="card">
+        <div class="card-header" id="headingcontainerRef">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#containerRef"
+                        aria-expanded="" aria-controls="containerRef" onclick="setAnchor('#containerRef')"><span class="property-name">containerRef</span></button>
+            </h2>
+        </div>
+
+        <div id="containerRef"
+             class="collapse property-definition-div" aria-labelledby="headingcontainerRef"
+             data-parent="#accordioncontainerRef">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#containerRef" onclick="anchorLink('containerRef')">containerRef</a></div><br/>
+<div class="all-of-value" id="containerRef_allOf"><h2 class="handle">
+  <label>All of</label>
+</h2><ul class="nav nav-tabs" id="tabscontainerRef_allOf_allOf" role="tablist"><li class="nav-item">
+            <a class="nav-link active allOf-option"
+               id="containerRef_allOf_i0" data-toggle="tab" href="#tab-pane_containerRef_allOf_i0" role="tab"
+               onclick="setAnchor('#containerRef_allOf_i0')"
+            >Requirement 1</a>
+        </li><li class="nav-item">
+            <a class="nav-link allOf-option"
+               id="containerRef_allOf_i1" data-toggle="tab" href="#tab-pane_containerRef_allOf_i1" role="tab"
+               onclick="setAnchor('#containerRef_allOf_i1')"
+            >LogisticalSampleRef</a>
+        </li></ul>
+<div class="tab-content card"><div class="tab-pane fade card-body active show"
+             id="tab-pane_containerRef_allOf_i0" role="tabpanel">
+            
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#containerRef" onclick="anchorLink('containerRef')">containerRef</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#containerRef_allOf" onclick="anchorLink('containerRef_allOf')">allOf</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#containerRef_allOf_i0" onclick="anchorLink('containerRef_allOf_i0')">item 0</a></div><span class="badge badge-dark value-type">Type: object</span><br/>
+
+        
+
+        
+        
+
+        
+        </div><div class="tab-pane fade card-body "
+             id="tab-pane_containerRef_allOf_i1" role="tabpanel">
+            
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#containerRef" onclick="anchorLink('containerRef')">containerRef</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#containerRef_allOf" onclick="anchorLink('containerRef_allOf')">allOf</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#containerRef_allOf_i1" onclick="anchorLink('containerRef_allOf_i1')">LogisticalSampleRef</a></div><h4>LogisticalSampleRef</h4><span class="badge badge-dark value-type">Type: object</span><br/>
+<span class="description"><p>Reference to LogisticalSample</p>
+</span>
+
+     <span class="badge badge-info no-additional">No Additional Properties</span>
+        
+
+        
+        
+
+        
+<div class="accordion" id="accordioncontainerRef_allOf_i1_mxlimsType">
+    <div class="card">
+        <div class="card-header" id="headingcontainerRef_allOf_i1_mxlimsType">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#containerRef_allOf_i1_mxlimsType"
+                        aria-expanded="" aria-controls="containerRef_allOf_i1_mxlimsType" onclick="setAnchor('#containerRef_allOf_i1_mxlimsType')"><span class="property-name">mxlimsType</span></button>
+            </h2>
+        </div>
+
+        <div id="containerRef_allOf_i1_mxlimsType"
+             class="collapse property-definition-div" aria-labelledby="headingcontainerRef_allOf_i1_mxlimsType"
+             data-parent="#accordioncontainerRef_allOf_i1_mxlimsType">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#containerRef" onclick="anchorLink('containerRef')">containerRef</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#containerRef_allOf" onclick="anchorLink('containerRef_allOf')">allOf</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#containerRef_allOf_i1" onclick="anchorLink('containerRef_allOf_i1')">LogisticalSampleRef</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#containerRef_allOf_i1_mxlimsType" onclick="anchorLink('containerRef_allOf_i1_mxlimsType')">mxlimsType</a></div><h4>MxlimsType</h4><span class="badge badge-dark value-type">Type: const</span> <span class="badge badge-success default-value">Default: "LogisticalSample"</span><br/>
+<span class="description"><p>The type of the MXLIMS object referred to.</p>
+</span><span class="const-value" id="containerRef_allOf_i1_mxlimsType_const">Specific value: <code>"LogisticalSample"</code></span>
+        
+
+        
+        
+
+        
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordioncontainerRef_allOf_i1_ref">
+    <div class="card">
+        <div class="card-header" id="headingcontainerRef_allOf_i1_ref">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#containerRef_allOf_i1_ref"
+                        aria-expanded="" aria-controls="containerRef_allOf_i1_ref" onclick="setAnchor('#containerRef_allOf_i1_ref')"><span class="property-name">$ref</span> <span class="badge badge-warning required-property">Required</span></button>
+            </h2>
+        </div>
+
+        <div id="containerRef_allOf_i1_ref"
+             class="collapse property-definition-div" aria-labelledby="headingcontainerRef_allOf_i1_ref"
+             data-parent="#accordioncontainerRef_allOf_i1_ref">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#containerRef" onclick="anchorLink('containerRef')">containerRef</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#containerRef_allOf" onclick="anchorLink('containerRef_allOf')">allOf</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#containerRef_allOf_i1" onclick="anchorLink('containerRef_allOf_i1')">LogisticalSampleRef</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#containerRef_allOf_i1_ref" onclick="anchorLink('containerRef_allOf_i1_ref')">$ref</a></div><h4>JSONreference</h4><span class="badge badge-dark value-type">Type: string</span><br/>
+<span class="description"><p>JSON reference to object in std. message, using uuid-based links.</p>
+</span><span class="pattern-value" id="containerRef_allOf_i1_ref_pattern">Must match regular expression: <code>^#/LogisticalSample/LogisticalSample[1-9][0-9]*$</code></span>
+        
+
+        
+        
+
+        
+            </div>
+        </div>
+    </div>
+</div>
+        </div></div></div>
         
 
         

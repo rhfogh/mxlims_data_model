@@ -7,11 +7,12 @@ from typing import Literal, TYPE_CHECKING
 from uuid import UUID, uuid1
 from mxlims.core.MxlimsObject import MxlimsObject
 from ..data.SampleData import SampleData
+from ..core.BaseSample import BaseSample
 if TYPE_CHECKING:
     from .Job import Job
     from .LogisticalSample import LogisticalSample
 
-class Sample(MxlimsObject, SampleData):
+class Sample(MxlimsObject, BaseSample, SampleData):
     """MXLIMS pydantic model class for Sample
     """
 
@@ -39,19 +40,6 @@ class Sample(MxlimsObject, SampleData):
         description="Permanent unique identifier string",
         title="Uuid",
         frozen=True
-    )
-
-    medium_id: UUID | None = Field(
-        None,
-        alias="mediumId",
-        description="uuid for medium making up Sample",
-        title="mediumId",
-    )
-    parent_sample_id: UUID | None = Field(
-        None,
-        alias="parentSampleId",
-        description="uuid for parent sample, used e.g. for macromolecule sample to which various ligands are added",
-        title="parentSampleId",
     )
     @property
     def child_samples(self) -> list[Sample]:

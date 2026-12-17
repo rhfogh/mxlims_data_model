@@ -7,12 +7,13 @@ from typing import Literal, TYPE_CHECKING
 from uuid import UUID, uuid1
 from mxlims.core.MxlimsObject import MxlimsObject
 from ..data.LogisticalSampleData import LogisticalSampleData
+from ..core.BaseLogisticalSample import BaseLogisticalSample
 if TYPE_CHECKING:
     from .Dataset import Dataset
     from .Job import Job
     from .Sample import Sample
 
-class LogisticalSample(MxlimsObject, LogisticalSampleData):
+class LogisticalSample(MxlimsObject, BaseLogisticalSample, LogisticalSampleData):
     """MXLIMS pydantic model class for LogisticalSample
     """
 
@@ -36,19 +37,6 @@ class LogisticalSample(MxlimsObject, LogisticalSampleData):
         description="Permanent unique identifier string",
         title="Uuid",
         frozen=True
-    )
-
-    sample_id: UUID | None = Field(
-        None,
-        alias="sampleId",
-        description="uuid for constituent sample",
-        title="SampleId",
-    )
-    container_id: UUID | None = Field(
-        None,
-        alias="containerId",
-        description="uuid for LogisticalSample container",
-        title="containerId",
     )
     @property
     def container(self) -> LogisticalSample | None:
